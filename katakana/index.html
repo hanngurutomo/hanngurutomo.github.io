@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>韓国語カタカナ変換｜ハングルの読み方・発音ルール解説【無料】</title>
+<meta name="description" content="ハングルを入力するだけで、連音化・鼻音化・濃音化などの発音ルールを反映したカタカナの読み方を表示する無料ツールです。発音が変わった理由の解説や音声確認にも対応。登録不要・ブラウザ完結で安心して使えます。">
+<link rel="stylesheet" href="../assets/site.css">
+<style>
+  .out { text-align:center; padding:14px 0 4px; }
+  .kana { font-size:2.2rem; font-weight:800; word-break:break-all; min-height:1.3em; }
+  .pron { font-family:var(--ko); color:var(--sub); font-size:1.05rem; margin-top:4px; }
+  .units { display:flex; flex-wrap:wrap; justify-content:center; gap:6px; margin-top:14px; }
+  .u { border:1px solid var(--line); border-radius:10px; padding:4px 8px; text-align:center; min-width:52px; }
+  .u .o { font-family:var(--ko); font-size:1.25rem; font-weight:700; display:block; }
+  .u .p { font-family:var(--ko); font-size:.8rem; color:var(--sub); display:block; }
+  .u .k { font-size:.95rem; display:block; }
+  .u.changed { border-color:var(--accent); background:var(--soft); }
+  .rules li { margin:4px 0; }
+  .tag { display:inline-block; background:var(--soft); color:var(--accent); border-radius:6px; padding:0 6px; font-size:.8rem; font-weight:700; margin-right:6px; }
+</style>
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="canonical" href="https://hanngurutomo.github.io/katakana/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="ハングルトモ"><meta property="og:title" content="韓国語カタカナ変換｜ハングルの読み方・発音ルール解説【無料】">
+<meta property="og:description" content="ハングルを入力するだけで、連音化・鼻音化・濃音化などの発音ルールを反映したカタカナの読み方を表示する無料ツールです。発音が変わった理由の解説や音声確認にも対応。登録不要・ブラウザ完結で安心して使えます。"><meta property="og:url" content="https://hanngurutomo.github.io/katakana/"><meta property="og:image" content="https://hanngurutomo.github.io/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+<body>
+<header class="site-header"><div class="in">
+  <a class="logo" href="../"><span>한</span>ハングルトモ</a>
+  <nav class="nav" aria-label="ツール"><a href="../katakana/" class="on" aria-current="page">カタカナ変換</a><a href="../hangul-chart/">ハングル表</a><a href="../typing/">タイピング</a><a href="../numbers/">数字・時間</a><a href="../uchiwa/">うちわ文字</a><a href="../hangul-name/">名前変換</a><a href="../travel/">旅行会話</a><a href="../sizes/">サイズ換算</a><a href="../age/">年齢計算</a></nav>
+</div></header>
+<main>
+  <h1>韓国語カタカナ変換</h1>
+  <p class="lead">ハングルを入力すると、<b>実際の発音に近い</b>カタカナを表示します。文字（つづり）どおりの読みとは発音が変化する「連音化」や「鼻音化」も反映し、どのルールで変わったのかを解説します。</p>
+
+  <div class="card">
+    <label for="src">韓国語（ハングル）</label>
+    <textarea id="src" rows="2" placeholder="例：감사합니다" maxlength="300"></textarea>
+    <div class="toggle">
+      <label><input type="checkbox" id="small"> パッチムを小さいカナで表示（例：ㇰ ㇷ゚ ㇽ ㇺ）</label>
+    </div>
+    <div class="out">
+      <div class="kana" id="kana" aria-live="polite"></div>
+      <div class="pron" id="pron"></div>
+      <div class="units" id="units"></div>
+      <div class="btns">
+        <button class="primary" id="copy">カタカナをコピー</button>
+        <button id="speak">音声で聞く</button>
+      </div>
+      <div class="hint" id="speakHint"></div>
+    </div>
+  </div>
+
+  <div class="card" id="rulesCard" style="display:none">
+    <h2>この入力で使われた発音ルール</h2>
+    <ul class="rules" id="rules"></ul>
+  </div>
+
+  <div class="card">
+    <h2>発音ルールのかんたん解説</h2>
+    <table>
+      <tr><th>ルール</th><th>内容</th><th>例</th></tr>
+      <tr><td>連音化</td><td>ㅇ・ㅎ以外のパッチムの次が母音（「ㅇ」で始まる文字）のとき、パッチムが次の文字に移って読まれる（※一部例外あり）</td><td class="ko">한국어 → [한구거]</td></tr>
+      <tr><td>鼻音化</td><td>ㄱ・ㄷ・ㅂ（および同じ代表音になるパッチム）の次にㄴ・ㅁが来ると、それぞれㅇ・ㄴ・ㅁの音になる</td><td class="ko">합니다 → [함니다]</td></tr>
+      <tr><td>濃音化</td><td>ㄱ・ㄷ・ㅂ（同じ代表音を含む）のパッチムの次のㄱ・ㄷ・ㅂ・ㅅ・ㅈが、強く詰まったような音（濃音）になる</td><td class="ko">학교 → [학꾜]</td></tr>
+      <tr><td>激音化</td><td>ㅎ（ㄶ・ㅀ含む）とㄱ・ㄷ・ㅂ・ㅈが隣り合うと、ㅋ・ㅌ・ㅍ・ㅊの音になる（※ㅎが前の場合はㄱ・ㄷ・ㅈ）</td><td class="ko">축하 → [추카]</td></tr>
+      <tr><td>流音化</td><td>原則としてㄴとㄹが並ぶと、両方ㄹの音になる（※一部の漢字語では例外あり）</td><td class="ko">신라 → [실라]</td></tr>
+      <tr><td>口蓋音化</td><td>ㄷ・ㅌ（・ㄾ）のパッチムの次に、助詞・接尾辞の「이」が来ると、지・치の音になる（※「히」の場合も「치」になる）</td><td class="ko">같이 → [가치]</td></tr>
+      <tr><td>ㅎの脱落</td><td>ㅎ（ㄶ・ㅀ含む）のパッチムの次が母音（「ㅇ」で始まる文字）のとき、ㅎは発音されない</td><td class="ko">좋아요 → [조아요]</td></tr>
+    </table>
+    <p class="hint">※ 合成語のㄴ添加（例：서울역 → [서울력]）や漢字語の濃音化（例：여권 → [여꿘]）は、よく使う単語だけに対応しています。カタカナは韓国語の音の目安で、完全に同じ音を表すことはできません。</p>
+  </div>
+
+  <div class="card">
+    <h2>よくある質問</h2>
+    <p><b>Q. 「ㅓ」と「ㅗ」はどちらも「オ」になるのですか？</b><br>はい。日本語には「ㅓ」と「ㅗ」を区別する母音がないため、カタカナではどちらも「オ」になります。正確な発音は「音声で聞く」ボタンで確認してください。</p>
+    <p><b>Q. 語頭の「ㄱ」が「カ」、途中だと「ガ」になるのはなぜ？</b><br>韓国語のㄱ・ㄷ・ㅂ・ㅈは、語頭では濁らず、母音の間や有声音（ㄴ・ㄹ・ㅁ・ㅇのパッチム）の後ろでは濁って聞こえるためです。</p>
+    <p><b>Q. 入力した文章は保存されますか？</b><br>保存されません。変換はお使いのブラウザ上で完結します。音声はブラウザの読み上げ機能を利用します（ブラウザ・OSの設定によっては外部の音声サービスが使われる場合があります）。</p>
+  </div>
+  <!--more--><section class="card"><h2>ほかの無料ツール</h2><div class="more"><a href="../hangul-chart/">ハングル一覧表</a><a href="../typing/">ハングルタイピング</a><a href="../numbers/">韓国語の数字・時間の読み方</a><a href="../uchiwa/">うちわ文字・カンペ作成</a><a href="../hangul-name/">ハングル名前変換</a><a href="../travel/">旅行の指差し会話カード</a><a href="../sizes/">韓国の服・靴・下着のサイズ換算</a><a href="../age/">韓国年齢計算</a></div></section><!--/more-->
+</main>
+<footer>ハングルトモ｜入力内容は送信・保存されません<br><a href="../about/">このサイトについて</a>・<a href="../privacy/">プライバシーポリシー</a></footer>
+<script src="ko2kana.js"></script>
+<script>
+  const $ = id => document.getElementById(id);
+  function render() {
+    const v = $('src').value;
+    const r = Ko2Kana.convert(v, { small: $('small').checked });
+    $('kana').textContent = r.kana.trim();
+    $('pron').textContent = r.pron.trim() && r.pron !== v ? '発音：[' + r.pron.trim() + ']' : '';
+    $('units').innerHTML = '';
+    r.units.filter(u => !u.plain).slice(0, 60).forEach(u => {
+      const d = document.createElement('div'); d.className = 'u' + (u.changed ? ' changed' : '');
+      [['o', u.raw], ['p', u.changed ? '[' + u.pron + ']' : '\u00a0'], ['k', u.kana]].forEach(([c, t]) => {
+        const s = document.createElement('span'); s.className = c; s.textContent = t; d.append(s);
+      });
+      $('units').append(d);
+    });
+    const ul = $('rules'); ul.innerHTML = '';
+    r.rules.filter(x => x.rule !== 'final' || x.before !== x.after).forEach(x => {
+      const li = document.createElement('li');
+      const t = document.createElement('span'); t.className = 'tag'; t.textContent = x.name;
+      const k = document.createElement('span'); k.className = 'ko'; k.textContent = x.before + ' → [' + x.after + ']';
+      li.append(t, k); ul.append(li);
+    });
+    $('rulesCard').style.display = ul.children.length ? 'block' : 'none';
+  }
+  $('src').addEventListener('input', render);
+  $('small').addEventListener('change', render);
+
+  $('copy').onclick = async () => {
+    const t = $('kana').textContent; if (!t) return;
+    try { await navigator.clipboard.writeText(t); $('copy').textContent = 'コピーしました'; }
+    catch { $('copy').textContent = 'コピーできませんでした'; }
+    setTimeout(() => $('copy').textContent = 'カタカナをコピー', 1500);
+  };
+
+  const canSpeak = 'speechSynthesis' in window;
+  if (!canSpeak) { $('speak').disabled = true; $('speakHint').textContent = 'このブラウザは音声読み上げに対応していません。'; }
+  $('speak').onclick = () => {
+    const t = $('src').value.trim(); if (!t || !canSpeak) return;
+    speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(t); u.lang = 'ko-KR'; u.rate = 0.85;
+    const ko = speechSynthesis.getVoices().find(v => v.lang && v.lang.startsWith('ko'));
+    if (ko) u.voice = ko; else $('speakHint').textContent = '韓国語の音声がない場合、正しく読み上げられないことがあります。';
+    speechSynthesis.speak(u);
+  };
+
+  const q = new URLSearchParams(location.search).get('q');
+  $('src').value = q ? q.slice(0, 300) : '감사합니다';
+  render();
+</script>
+</body>
+</html>
