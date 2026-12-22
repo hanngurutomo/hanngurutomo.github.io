@@ -1,0 +1,59 @@
+:root {
+  --ink:#1d1b26; --sub:#6b6878; --line:#e8e5f0; --accent:#d6336c; --accent2:#4263eb;
+  --bg:#f8f7fc; --card:#fff; --soft:#fff0f6; --radius:16px;
+  --jp:"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP","Yu Gothic",sans-serif;
+  --ko:"Noto Sans KR","Malgun Gothic","Apple SD Gothic Neo",sans-serif;
+}
+* { box-sizing:border-box; }
+body { margin:0; font-family:var(--jp); color:var(--ink); background:var(--bg); line-height:1.75; }
+a { color:var(--accent2); }
+.site-header { background:#fff; border-bottom:1px solid var(--line); position:sticky; top:0; z-index:10; }
+.site-header .in { max-width:1080px; margin:0 auto; padding:10px 16px; display:flex; align-items:center; gap:14px; flex-wrap:wrap; }
+.logo { font-weight:800; color:var(--ink); text-decoration:none; font-size:1.05rem; display:flex; align-items:center; gap:6px; }
+.logo span { background:var(--accent); color:#fff; border-radius:8px; padding:0 7px; font-family:var(--ko); }
+.nav { display:flex; gap:4px; flex-wrap:wrap; margin-left:auto; }
+.nav a { font-size:.82rem; white-space:nowrap; text-decoration:none; color:var(--sub); padding:4px 8px; border-radius:999px; }
+.nav a:hover, .nav a.on { background:var(--soft); color:var(--accent); }
+main { max-width:760px; margin:0 auto; padding:24px 16px 64px; }
+h1 { font-size:1.55rem; margin:.2em 0 .1em; }
+h2 { font-size:1.1rem; margin:0 0 8px; }
+.lead { color:var(--sub); margin:0 0 20px; font-size:.95rem; }
+.card { background:var(--card); border:1px solid var(--line); border-radius:var(--radius); padding:18px; margin-bottom:18px; }
+label { font-weight:700; font-size:.9rem; display:block; margin-bottom:6px; }
+input[type=text], input[type=number], input[type=time], input[type=date], textarea { width:100%; font-size:1.15rem; padding:12px; border:2px solid var(--line); border-radius:12px; font-family:var(--ko); resize:vertical; }
+input[type=text]:focus, input[type=number]:focus, input[type=time]:focus, input[type=date]:focus, textarea:focus { outline:none; border-color:var(--accent); }
+.hint { font-size:.8rem; color:var(--sub); margin-top:6px; }
+.btns { display:flex; gap:8px; justify-content:center; flex-wrap:wrap; margin-top:14px; }
+button { font:inherit; font-size:.9rem; padding:9px 16px; border-radius:999px; border:1px solid var(--accent); background:#fff; color:var(--accent); cursor:pointer; }
+button.primary { background:var(--accent); color:#fff; }
+button:disabled { opacity:.4; cursor:default; }
+.toggle { display:flex; gap:6px; flex-wrap:wrap; font-size:.85rem; margin-top:10px; }
+.toggle label { font-weight:400; display:inline-flex; align-items:center; gap:4px; margin:0; }
+table { border-collapse:collapse; width:100%; font-size:.9rem; }
+td, th { border-bottom:1px solid var(--line); padding:6px 4px; text-align:left; vertical-align:top; }
+.ko { font-family:var(--ko); }
+.err { color:#c92a2a; font-size:.85rem; }
+.tools { display:grid; grid-template-columns:repeat(auto-fill,minmax(220px,1fr)); gap:14px; }
+.tool { display:block; background:#fff; border:1px solid var(--line); border-radius:var(--radius); padding:18px; text-decoration:none; color:var(--ink); transition:transform .15s, box-shadow .15s; }
+.tool:hover { transform:translateY(-2px); box-shadow:0 6px 20px rgba(60,40,120,.08); }
+.tool .ic { font-family:var(--ko); font-size:1.6rem; font-weight:800; color:var(--accent); }
+.tool b { display:block; margin:4px 0; }
+.tool small { color:var(--sub); }
+.tool.soon { opacity:.55; pointer-events:none; }
+.hero { text-align:center; padding:18px 0 8px; }
+.hero .big { font-family:var(--ko); font-size:2.4rem; font-weight:800; color:var(--accent); letter-spacing:.05em; }
+footer { color:var(--sub); font-size:.8rem; text-align:center; padding:24px 16px 40px; }
+footer a { color:var(--sub); }
+.chips { display:flex; flex-wrap:wrap; gap:6px; margin:0 0 12px; }
+.chips button { padding:6px 14px; }
+.chips button.on { background:var(--accent); color:#fff; }
+button:focus-visible, a:focus-visible { outline:3px solid var(--accent2); outline-offset:2px; }
+.more { display:grid; grid-template-columns:repeat(auto-fill,minmax(160px,1fr)); gap:8px; }
+.more a { background:#fff; border:1px solid var(--line); border-radius:12px; padding:10px 14px; text-decoration:none; color:var(--ink); font-size:.9rem; }
+.more a:hover { border-color:var(--accent); }
+@media (max-width:700px) {
+  .site-header .in { padding:8px 12px; gap:6px; }
+  .nav { flex-wrap:nowrap; overflow-x:auto; width:100%; margin-left:0; scrollbar-width:none; }
+  .nav::-webkit-scrollbar { display:none; }
+  .nav a { white-space:nowrap; }
+}
