@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ハングル名前変換｜自分の名前を韓国語で書く【無料・カード作成】</title>
+<meta name="description" content="ひらがな・カタカナで名前を入力するだけで、韓国語（ハングル）表記に変換できる無料ツールです。韓国・国立国語院の外来語表記法に準拠し、SNS向け名前カード画像の作成やコピーにも対応。">
+<link rel="stylesheet" href="../assets/site.css">
+<style>
+  .result { text-align:center; padding:12px 0 4px; }
+  .hangul { font-family:"Noto Sans KR","Malgun Gothic","Apple SD Gothic Neo",sans-serif; font-size:3rem; font-weight:700; letter-spacing:.05em; min-height:1.3em; word-break:keep-all; }
+  .alt { color:var(--sub); font-size:.9rem; }
+  .parts { display:flex; flex-wrap:wrap; justify-content:center; gap:6px; margin-top:12px; }
+  .part { border:1px solid var(--line); border-radius:8px; padding:4px 8px; text-align:center; min-width:44px; }
+  .part b { display:block; font-size:1.3rem; font-family:"Noto Sans KR","Malgun Gothic",sans-serif; }
+  .part small { color:var(--sub); }
+  canvas { max-width:100%; border-radius:12px; display:none; margin:14px auto 0; border:1px solid var(--line); }
+</style>
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="canonical" href="https://hanngurutomo.github.io/hangul-name/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="ハングルトモ"><meta property="og:title" content="ハングル名前変換｜自分の名前を韓国語で書く【無料・カード作成】">
+<meta property="og:description" content="ひらがな・カタカナで名前を入力するだけで、韓国語（ハングル）表記に変換できる無料ツールです。韓国・国立国語院の外来語表記法に準拠し、SNS向け名前カード画像の作成やコピーにも対応。"><meta property="og:url" content="https://hanngurutomo.github.io/hangul-name/"><meta property="og:image" content="https://hanngurutomo.github.io/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+<body>
+<header class="site-header"><div class="in">
+  <a class="logo" href="../"><span>한</span>ハングルトモ</a>
+  <nav class="nav" aria-label="ツール"><a href="../katakana/">カタカナ変換</a><a href="../hangul-chart/">ハングル表</a><a href="../typing/">タイピング</a><a href="../numbers/">数字・時間</a><a href="../uchiwa/">うちわ文字</a><a href="../hangul-name/" class="on" aria-current="page">名前変換</a><a href="../travel/">旅行会話</a><a href="../sizes/">サイズ換算</a><a href="../age/">年齢計算</a></nav>
+</div></header>
+<main>
+  <h1>ハングル名前変換</h1>
+  <p class="lead">自分の名前を韓国語で書くとどうなる？ ひらがな・カタカナで入力すると、すぐにハングルで表示します。</p>
+
+  <div class="card">
+    <label for="name">名前（ひらがな・カタカナ）</label>
+    <input id="name" type="text" placeholder="例：たなか ゆうき" autocomplete="off" maxlength="40">
+    <div class="hint">姓と名の間にスペースを入れてください。漢字は読み方がわからないため変換できません。</div>
+
+    <div class="result">
+      <div class="hangul" id="out" aria-live="polite"></div>
+      <div class="alt" id="alt"></div>
+      <div class="parts" id="parts"></div>
+      <div class="err" id="err"></div>
+      <div class="btns">
+        <button class="primary" id="copy">ハングルをコピー</button>
+        <button id="makeCard">名前カードを作る</button>
+        <button id="share">Xでシェア</button>
+      </div>
+      <canvas id="cv" width="1080" height="1080"></canvas>
+      <div class="btns"><button id="dl" style="display:none">画像を保存</button></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>変換のルール</h2>
+    <p>韓国の国立国語院が定めた外来語表記法（「日本語の表記」）に沿っています。主なルールは次のとおりです。</p>
+    <table>
+      <tr><th>ルール</th><th>例</th></tr>
+      <tr><td>語頭（姓・名それぞれの先頭）のカ行・タ行（「つ」を除く）・キャ行・チャ行は「平音（ㄱ・ㄷ・ㅈ）」で書く（※「つ」は「쓰」）</td><td>かとう → 가토</td></tr>
+      <tr><td>語中・語末のカ行・タ行（「つ」を除く）・キャ行・チャ行は「激音（ㅋ・ㅌ・ㅊ）」で書く</td><td>たなか → 다나카</td></tr>
+      <tr><td>「っ」はパッチム「ㅅ」で書く</td><td>ほっかいどう → 홋카이도</td></tr>
+      <tr><td>「ん」はパッチム「ㄴ」で書く</td><td>しんじ → 신지</td></tr>
+      <tr><td>長音（ー、「おう」「ゆう」などで伸ばす音）は書かない</td><td>ゆうき → 유키</td></tr>
+    </table>
+    <p class="hint">「よく見かける表記」は、語頭も激音にし、長音も残した書き方です。SNSやファンの間ではこちらも広く使われています。公的な規範は国立国語院の表記法ですが、日常使いでは場面や好みに合わせて選べます。</p>
+  </div>
+
+  <div class="card">
+    <h2>よくある質問</h2>
+    <p><b>Q. 漢字の名前は変換できますか？</b><br>いいえ、変換できません。漢字は読み方が複数あるため、ひらがなかカタカナで入力してください。</p>
+    <p><b>Q. パスポートや韓国の公的書類の表記として使えますか？</b><br>いいえ。パスポートや航空券は通常ローマ字表記を使います。このツールは韓国語での一般的な書き方の目安ですので、公的な書類には使わないでください。</p>
+    <p><b>Q. 入力した名前は保存されますか？</b><br>保存しません。変換はすべてお使いのブラウザの中で行われ、外部に送信されません。</p>
+  </div>
+  <!--more--><section class="card"><h2>ほかの無料ツール</h2><div class="more"><a href="../katakana/">韓国語カタカナ変換</a><a href="../hangul-chart/">ハングル一覧表</a><a href="../typing/">ハングルタイピング</a><a href="../numbers/">韓国語の数字・時間の読み方</a><a href="../uchiwa/">うちわ文字・カンペ作成</a><a href="../travel/">旅行の指差し会話カード</a><a href="../sizes/">韓国の服・靴・下着のサイズ換算</a><a href="../age/">韓国年齢計算</a></div></section><!--/more-->
+</main>
+<footer>ハングルトモ｜入力内容は送信・保存されません<br><a href="../about/">このサイトについて</a>・<a href="../privacy/">プライバシーポリシー</a></footer>
+<script src="convert.js"></script>
+<script>
+  const $ = id => document.getElementById(id);
+  let last = null;
+  function render() {
+    const v = $('name').value;
+    const r = KanaHangul.convert(v, 'official');
+    const c = KanaHangul.convert(v, 'common');
+    last = { input: v.trim(), hangul: r.hangul };
+    $('out').textContent = r.hangul;
+    $('alt').textContent = r.hangul && c.hangul !== r.hangul ? 'よく見かける表記：' + c.hangul : '';
+    $('parts').innerHTML = '';
+    r.words.forEach(w => w.parts.forEach(p => {
+      const d = document.createElement('div'); d.className = 'part';
+      const b = document.createElement('b'); b.textContent = p.text;
+      const s = document.createElement('small'); s.textContent = p.src;
+      d.append(b, s); $('parts').append(d);
+    }));
+    const bad = r.errors.filter(e => !/\s/.test(e));
+    $('err').textContent = bad.length ? '変換できない文字があります：' + [...new Set(bad)].join(' ') + '（ひらがな・カタカナで入力してください）' : '';
+    $('cv').style.display = 'none'; $('dl').style.display = 'none';
+  }
+  $('name').addEventListener('input', render);
+
+  $('copy').onclick = async () => {
+    if (!last || !last.hangul) return;
+    try { await navigator.clipboard.writeText(last.hangul); $('copy').textContent = 'コピーしました'; }
+    catch { $('copy').textContent = 'コピーできませんでした'; }
+    setTimeout(() => $('copy').textContent = 'ハングルをコピー', 1500);
+  };
+
+  $('share').onclick = () => {
+    if (!last || !last.hangul) return;
+    const text = `私の名前をハングルで書くと「${last.hangul}」でした！`;
+    const url = location.href.split('#')[0];
+    window.open('https://twitter.com/intent/tweet?text=' + encodeURIComponent(text) + '&url=' + encodeURIComponent(url) + '&hashtags=' + encodeURIComponent('ハングル名前変換'), '_blank', 'noopener');
+  };
+
+  $('makeCard').onclick = () => {
+    if (!last || !last.hangul) return;
+    const cv = $('cv'), g = cv.getContext('2d'), W = 1080;
+    const grad = g.createLinearGradient(0, 0, W, W);
+    grad.addColorStop(0, '#fff0f6'); grad.addColorStop(1, '#e7f5ff');
+    g.fillStyle = grad; g.fillRect(0, 0, W, W);
+    g.fillStyle = '#ffffff'; g.beginPath(); g.roundRect(90, 190, 900, 700, 48); g.fill();
+    g.textAlign = 'center'; g.fillStyle = '#6b6878';
+    g.font = '500 44px "Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif';
+    g.fillText('わたしの韓国語の名前', W / 2, 320);
+    g.fillStyle = '#1d1b26';
+    let size = 200;
+    do { g.font = `700 ${size}px "Noto Sans KR","Malgun Gothic","Apple SD Gothic Neo",sans-serif`; size -= 10; }
+    while (g.measureText(last.hangul).width > 800 && size > 60);
+    g.fillText(last.hangul, W / 2, 600);
+    g.fillStyle = '#6b6878';
+    g.font = '500 52px "Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif';
+    g.fillText(last.input, W / 2, 740);
+    g.fillStyle = '#d6336c';
+    g.font = '700 36px "Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif';
+    g.fillText('ハングルトモ｜名前変換', W / 2, 990);
+    cv.style.display = 'block'; $('dl').style.display = 'inline-block';
+  };
+
+  $('dl').onclick = () => {
+    const a = document.createElement('a');
+    a.download = 'hangul-name.png'; a.href = $('cv').toDataURL('image/png'); a.click();
+  };
+</script>
+</body>
+</html>
