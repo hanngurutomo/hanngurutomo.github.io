@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ハングルタイピング練習｜キーボード配列と灯籠ゲーム【無料】</title>
+<meta name="description" content="韓国語キーボード（2ボル式）の配列を、キー練習・単語練習・ミニゲームで覚えられる無料タイピングサイト。韓国語入力の設定は不要で、パソコンでもスマホでも遊べます。">
+<link rel="stylesheet" href="../assets/site.css">
+<style>
+  .target { text-align:center; min-height:8.5em; display:flex; flex-direction:column; justify-content:center; }
+  .target .w { font-family:var(--ko); font-size:2.8rem; font-weight:800; line-height:1.3; }
+  .w .d { color:var(--accent); } .w .c { text-decoration:underline; text-underline-offset:.2em; }
+  .js { font-family:var(--ko); font-size:1.3rem; letter-spacing:.35em; color:var(--sub); } .js .d { color:var(--accent); } .js .c { color:var(--ink); font-weight:800; }
+  .kb { max-width:560px; margin:12px auto 0; user-select:none; touch-action:manipulation; }
+  .kr { display:flex; justify-content:center; gap:4px; margin-bottom:4px; }
+  .kr button { flex:1 1 0; max-width:50px; border:1px solid var(--line); border-radius:8px; padding:6px 0; color:var(--ink); line-height:1.15; min-width:0; }
+  .kr button b { font-family:var(--ko); font-size:1.1rem; display:block; } .kr button small { font-size:.62rem; color:var(--sub); }
+  .kr .sh { max-width:84px; flex:1.6 1 0; font-size:.78rem; }
+  .kr button.hit { background:var(--soft); border-color:var(--accent); box-shadow:0 0 0 2px var(--accent) inset; }
+  .kr button.held { background:var(--accent); color:#fff; }
+  .miss { animation:mi .18s; } @keyframes mi { 30% { transform:translateX(-5px); } 70% { transform:translateX(5px); } }
+  .st { display:flex; justify-content:center; gap:18px; font-size:.88rem; color:var(--sub); }
+  #sky { position:relative; height:380px; border-radius:14px; overflow:hidden; background:linear-gradient(#171334,#3a2a63 60%,#7a4a7c); touch-action:manipulation; }
+  .ln { position:absolute; top:100%; transform:translateX(-50%); padding:10px 14px 12px; min-width:74px; text-align:center; border-radius:18px 18px 10px 10px; background:#5b4d7d; color:#eee8ff; font-family:var(--ko); font-weight:700; font-size:1.1rem; white-space:nowrap; line-height:1.4; }
+  .ln small { display:block; font-family:var(--jp); font-weight:400; font-size:.68rem; }
+  .ln .d { color:#ffd166; } .ln.act { background:#7b62ad; box-shadow:0 0 0 2px #ffd166; }
+  .ln.lit { background:#ffb347; color:#4a2500; box-shadow:0 0 36px 12px rgba(255,180,80,.6); transition:opacity .9s; opacity:0; } .ln.lit .d { color:#4a2500; }
+  .ov { position:absolute; inset:0; z-index:2; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:10px; background:rgba(15,10,40,.78); color:#fff; text-align:center; padding:16px; }
+  .ov b { font-size:1.4rem; } .ov p { margin:0; font-size:.9rem; }
+  [hidden] { display:none !important; }
+  @media (max-width:480px) { #sky { height:290px; } }
+  @media (prefers-reduced-motion:reduce) { .miss { animation:none; } }
+</style>
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="canonical" href="https://hanngurutomo.github.io/typing/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="ハングルトモ"><meta property="og:title" content="ハングルタイピング練習｜キーボード配列と灯籠ゲーム【無料】">
+<meta property="og:description" content="韓国語キーボード（2ボル式）の配列を、キー練習・単語練習・ミニゲームで覚えられる無料タイピングサイト。韓国語入力の設定は不要で、パソコンでもスマホでも遊べます。"><meta property="og:url" content="https://hanngurutomo.github.io/typing/"><meta property="og:image" content="https://hanngurutomo.github.io/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+<body>
+<header class="site-header"><div class="in">
+  <a class="logo" href="../"><span>한</span>ハングルトモ</a>
+  <nav class="nav" aria-label="ツール"><a href="../katakana/">カタカナ変換</a><a href="../hangul-chart/">ハングル表</a><a href="../typing/" class="on" aria-current="page">タイピング</a><a href="../numbers/">数字・時間</a><a href="../uchiwa/">うちわ文字</a><a href="../hangul-name/">名前変換</a><a href="../travel/">旅行会話</a><a href="../sizes/">サイズ換算</a><a href="../age/">年齢計算</a></nav>
+</div></header>
+<main>
+  <h1>ハングルタイピング</h1>
+  <p class="lead">韓国語キーボードの配列を、遊びながら覚えられます。<b>韓国語入力に切り替えなくても</b>、そのままのキーボードで始められます。</p>
+  <div class="card">
+    <div class="chips" id="modes"><button data-m="key" class="on">キー練習</button><button data-m="word">単語練習</button><button data-m="game">灯籠ゲーム</button></div>
+    <div id="prac">
+      <div class="chips" id="stages"></div>
+      <div class="target"><div class="w" id="w" lang="ko"></div><div id="mean"></div><div class="js" id="js"></div></div>
+      <div class="st"><span>入力 <b id="n">0</b></span><span>正確さ <b id="acc">–</b></span><span>1分あたり <b id="kpm">–</b></span></div>
+    </div>
+    <div id="game" hidden>
+      <div class="st" style="margin-bottom:8px"><span>スコア <b id="sc">0</b></span><span>残り <b id="lv">♥♥♥</b></span><span>ベスト <b id="best">0</b></span></div>
+      <div id="sky"><div class="ov" id="ov"><b id="ovt">灯籠に明かりをともそう</b><p id="ovp">のぼっていく灯籠のことばを打つと、明かりがともります。<br>暗いまま空に消えると♥が1つ減ります。</p><button class="primary" id="start">はじめる</button></div></div>
+    </div>
+    <div class="kb" id="kb" aria-label="韓国語キーボード"></div>
+    <div class="toggle" style="justify-content:center"><label><input type="checkbox" id="guide" checked> 次のキーを光らせる</label></div>
+  </div>
+  <div class="card">
+    <h2>韓国語キーボード（2ボル式）のコツ</h2>
+    <ul>
+      <li><b>左手が子音、右手が母音</b>です（ㅠだけは左寄りのBキーにあります）。この分かれ方を意識すると早く覚えられます。</li>
+      <li>「ㄲ・ㄸ・ㅃ・ㅆ・ㅉ・ㅒ・ㅖ」は<b>Shiftを押しながら</b>打ちます。</li>
+      <li>「ㅘ」は「ㅗ→ㅏ」、「ㅢ」は「ㅡ→ㅣ」のように、<b>2つの母音キーを続けて</b>打ちます。</li>
+      <li>「읽」のように子音が2つ並ぶパッチムも「ㄹ→ㄱ」と順番に打ちます。</li>
+    </ul>
+    <h2 style="margin-top:16px">自分のパソコンやスマホで韓国語を打つには</h2>
+    <ul>
+      <li><b>Windows</b>：設定 → 時刻と言語 → 言語と地域 → 言語の追加で「韓国語」を追加します。切り替えは Windowsキー＋スペース です。</li>
+      <li><b>Mac</b>：システム設定 → キーボード → 入力ソースで「韓国語」の「2-Set Korean」を追加します。</li>
+      <li><b>iPhone</b>：設定 → 一般 → キーボード → キーボード → 新しいキーボードを追加で「韓国語」を選びます。</li>
+      <li><b>Android</b>：使っているキーボードアプリの言語設定で「韓国語」を追加します。</li>
+    </ul>
+    <p class="hint">メニュー名は、OSのバージョンによって異なる場合があります。</p>
+  </div>
+  <!--more--><section class="card"><h2>ほかの無料ツール</h2><div class="more"><a href="../katakana/">韓国語カタカナ変換</a><a href="../hangul-chart/">ハングル一覧表</a><a href="../numbers/">韓国語の数字・時間の読み方</a><a href="../uchiwa/">うちわ文字・カンペ作成</a><a href="../hangul-name/">ハングル名前変換</a><a href="../travel/">旅行の指差し会話カード</a><a href="../sizes/">韓国の服・靴・下着のサイズ換算</a><a href="../age/">韓国年齢計算</a></div></section><!--/more-->
+</main>
+<footer>ハングルトモ｜入力内容は送信・保存されません<br><a href="../about/">このサイトについて</a>・<a href="../privacy/">プライバシーポリシー</a></footer>
+<script src="../assets/site.js"></script>
+<script src="typing.js"></script>
+<script>
+  const $ = id => document.getElementById(id), T = KoType, el = Site.el;
+  let mode = 'key', stage = 0, sticky = false, cur = null, ok = 0, ng = 0, t0 = 0, bag = [];
+  const G = { run:false, items:[], act:null, score:0, life:3, last:0, spawn:0, n:0 };
+
+  // ── キーボード ──
+  const keys = {}; let shiftBtn;
+  T.ROWS.forEach((row, ri) => {
+    const r = el('div', 'kr');
+    if (ri === 2) { shiftBtn = el('button', 'sh', 'Shift'); shiftBtn.onclick = () => { setShift(!sticky); shiftBtn.blur(); }; r.append(shiftBtn); }
+    row.forEach(k => {
+      const b = el('button'); b.append(el('b', '', T.MAP[k]), el('small', '', k));
+      b.onclick = () => { const j = T.jamo('Key' + k, sticky); setShift(false); b.blur(); press(j); };
+      keys[k] = b; r.append(b);
+    });
+    $('kb').append(r);
+  });
+  function setShift(on) {
+    sticky = on; shiftBtn.classList.toggle('held', on);
+    for (const k in keys) keys[k].firstChild.textContent = (on && T.SHIFT[k]) || T.MAP[k];
+    hint();
+  }
+  function hint() {
+    Object.values(keys).forEach(b => b.classList.remove('hit')); shiftBtn.classList.remove('hit');
+    const g = mode === 'game' ? G.act : cur;
+    if (!$('guide').checked || !g || g.pos >= g.s.length) return;
+    const k = T.keyOf(g.s[g.pos].j); if (!k) return;
+    if (k.shift && !sticky) shiftBtn.classList.add('hit');
+    keys[k.k].classList.add('hit');
+  }
+  addEventListener('keydown', e => {
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    if (e.key === 'Shift') { if (!e.repeat) setShift(true); return; }
+    if (!/^Key[A-Z]$/.test(e.code) || e.repeat) return;
+    e.preventDefault(); press(T.jamo(e.code, e.shiftKey));
+  });
+  addEventListener('keyup', e => { if (e.key === 'Shift') setShift(false); });
+
+  // ── 練習 ──
+  const pick = a => a[Math.floor(Math.random() * a.length)];
+  function next() {
+    if (mode === 'key') {
+      const set = [...T.STAGES[stage][1]]; let j;
+      do j = pick(set); while (cur && cur.text === j);
+      cur = { text:j, ja:'', s:[{ j, i:0 }], pos:0 };
+    } else {
+      if (!bag.length) bag = T.WORDS.slice().sort(() => Math.random() - .5);
+      const w = bag.pop(); cur = { text:w[0], ja:w[1], s:T.strokes(w[0]), pos:0 };
+    }
+    paint();
+  }
+  function marks(box, g) { // 入力済みの文字に色をつける
+    box.textContent = ''; const ci = g.pos < g.s.length ? g.s[g.pos].i : Infinity;
+    [...g.text].forEach((ch, i) => box.append(el('span', i < ci ? 'd' : i === ci ? 'c' : '', ch)));
+  }
+  function paint() {
+    marks($('w'), cur); $('mean').textContent = cur.ja; $('js').textContent = '';
+    if (mode === 'word') cur.s.forEach((x, i) => $('js').append(el('span', i < cur.pos ? 'd' : i === cur.pos ? 'c' : '', x.j)));
+    $('n').textContent = ok; $('acc').textContent = ok + ng ? Math.round(ok / (ok + ng) * 100) + '%' : '–';
+    const min = (Date.now() - t0) / 60000; $('kpm').textContent = ok > 5 ? Math.round(ok / min) + '打' : '–';
+    hint();
+  }
+  function shake(n) { n.classList.remove('miss'); void n.offsetWidth; n.classList.add('miss'); }
+  function press(j) {
+    if (!j) return;
+    if (mode === 'game') return gamePress(j);
+    if (!t0) t0 = Date.now();
+    if (cur.s[cur.pos].j === j) {
+      ok++; cur.pos++;
+      if (cur.pos >= cur.s.length) { if (mode === 'word') Site.speak(cur.text, .95); return next(); }
+    } else { ng++; shake($('w')); }
+    paint();
+  }
+
+  // ── 灯籠ゲーム ──
+  let best = 0; try { best = Number(localStorage.getItem('koType.best')) || 0; } catch {}
+  $('best').textContent = best;
+  const level = () => Math.floor(G.n / 8);
+  function spawn() {
+    const lv = level(), max = lv < 1 ? 2 : lv < 3 ? 4 : 99;
+    // 最初のキーが重ならないことばだけ出す(どの灯籠を打っているか決まるように)
+    const used = new Set(G.items.map(x => x.s[0].j));
+    const pool = T.WORDS.filter(w => w[0].replace(' ', '').length <= max && !used.has(T.strokes(w[0])[0].j));
+    const lanes = [20, 50, 80].filter(x => !G.items.some(i => i.x === x && i.y > .7));
+    if (!pool.length || !lanes.length) return;
+    const w = pick(pool), it = { text:w[0], ja:w[1], s:T.strokes(w[0]), pos:0, x:pick(lanes), y:1, el:el('div', 'ln') };
+    it.lab = el('span'); it.el.append(it.lab, el('small', '', w[1])); it.el.style.left = it.x + '%';
+    $('sky').append(it.el); marks(it.lab, it); G.items.push(it); G.n++;
+  }
+  function drop(it) { G.items.splice(G.items.indexOf(it), 1); if (G.act === it) { G.act = null; hint(); } }
+  function loop(ts) {
+    if (!G.run) return;
+    const dt = Math.max(0, Math.min(.05, (ts - G.last) / 1000)), lv = level(); G.last = ts;
+    G.spawn -= dt; if (G.spawn <= 0 || !G.items.length) { spawn(); G.spawn = Math.max(1.5, 3.6 - lv * .3); }
+    const v = Math.min(.17, .062 + lv * .011);
+    for (const it of G.items.slice()) {
+      it.y -= v * dt; it.el.style.top = it.y * 100 + '%';
+      if (it.y < -.2) {
+        drop(it); it.el.remove(); G.life--; $('lv').textContent = '♥'.repeat(G.life) + '♡'.repeat(3 - G.life);
+        if (G.life <= 0) return over();
+      }
+    }
+    requestAnimationFrame(loop);
+  }
+  function gamePress(j) {
+    if (!G.run) return;
+    if (!G.act) {
+      // いちばん上にある灯籠から探す
+      G.act = G.items.find(x => x.s[0].j === j) || null;
+      if (!G.act) return shake($('sky'));
+      G.act.el.classList.add('act');
+    }
+    const it = G.act;
+    if (it.s[it.pos].j === j) {
+      it.pos++; marks(it.lab, it);
+      if (it.pos >= it.s.length) {
+        G.score += it.s.length * 10; $('sc').textContent = G.score; drop(it);
+        it.el.classList.remove('act'); it.el.classList.add('lit'); setTimeout(() => it.el.remove(), 900);
+      }
+    } else shake(it.lab);
+    hint();
+  }
+  function clearSky() { G.run = false; G.act = null; G.items = []; document.querySelectorAll('#sky .ln').forEach(n => n.remove()); }
+  $('start').onclick = () => {
+    clearSky(); Object.assign(G, { run:true, score:0, life:3, last:performance.now(), spawn:0, n:0 });
+    $('sc').textContent = 0; $('lv').textContent = '♥♥♥'; $('ov').hidden = true; $('start').blur(); hint(); requestAnimationFrame(loop);
+  };
+  function over() {
+    const nb = G.score > best; clearSky();
+    if (nb) { best = G.score; try { localStorage.setItem('koType.best', best); } catch {} $('best').textContent = best; }
+    $('ovt').textContent = 'スコア ' + G.score + (nb ? '（ベスト更新）' : ''); $('ovp').textContent = 'もう一度挑戦してみましょう。';
+    $('start').textContent = 'もう一度'; $('ov').hidden = false; hint();
+  }
+
+  // ── 切り替え ──
+  T.STAGES.forEach((s, i) => {
+    const b = el('button', i ? '' : 'on', s[0]);
+    b.onclick = () => { stage = i; [...$('stages').children].forEach((x, k) => x.classList.toggle('on', k === i)); b.blur(); reset(); };
+    $('stages').append(b);
+  });
+  function reset() { ok = ng = 0; t0 = 0; cur = null; next(); }
+  $('modes').onclick = e => {
+    const m = e.target.dataset.m; if (!m) return; mode = m;
+    [...$('modes').children].forEach(x => x.classList.toggle('on', x === e.target)); e.target.blur();
+    clearSky(); $('ov').hidden = false;
+    $('prac').hidden = m === 'game'; $('game').hidden = m !== 'game'; $('stages').hidden = m !== 'key';
+    if (m !== 'game') reset(); else hint();
+  };
+  $('guide').onchange = hint;
+  reset();
+</script>
+</body>
+</html>
