@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>韓国語うちわ文字・カンペ作成｜応援フレーズ集と画像保存【無料】</title>
+<meta name="description" content="韓国語の応援フレーズを選んで、うちわ文字やカンペボードの画像を作れる無料ツールです。推しの名前の呼びかけ（아・야）も自動で判定。意味・カタカナの読み方つき。登録不要。">
+<link rel="stylesheet" href="../assets/site.css">
+<style>
+  .chips { display:flex; flex-wrap:wrap; gap:6px; margin:0 0 12px; }
+  .chips button { padding:6px 14px; }
+  .chips button.on { background:var(--accent); color:#fff; }
+  .plist { display:grid; grid-template-columns:repeat(auto-fill,minmax(205px,1fr)); gap:8px; }
+  .plist button { border:1px solid var(--line); color:var(--ink); border-radius:12px; text-align:left; padding:10px 12px; line-height:1.5; }
+  .plist button.on { border-color:var(--accent); background:var(--soft); }
+  .plist b { font-family:var(--ko); display:block; font-size:1.05rem; }
+  .plist small { color:var(--sub); display:block; }
+  .lv { float:right; font-size:.7rem; color:var(--sub); border:1px solid var(--line); border-radius:6px; padding:0 5px; background:#fff; }
+  #cv { display:block; margin:0 auto; max-width:100%; max-height:62vh; border:1px solid var(--line); border-radius:12px; }
+  .opts { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:12px; margin:14px 0 0; }
+  .opts select, .opts input[type=color] { width:100%; font:inherit; padding:8px; border:2px solid var(--line); border-radius:12px; background:#fff; height:46px; }
+  .read { text-align:center; margin:12px 0 0; }
+  .read b { font-size:1.15rem; }
+</style>
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="canonical" href="https://hanngurutomo.github.io/uchiwa/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="ハングルトモ"><meta property="og:title" content="韓国語うちわ文字・カンペ作成｜応援フレーズ集と画像保存【無料】">
+<meta property="og:description" content="韓国語の応援フレーズを選んで、うちわ文字やカンペボードの画像を作れる無料ツールです。推しの名前の呼びかけ（아・야）も自動で判定。意味・カタカナの読み方つき。登録不要。"><meta property="og:url" content="https://hanngurutomo.github.io/uchiwa/"><meta property="og:image" content="https://hanngurutomo.github.io/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+<body>
+<header class="site-header"><div class="in">
+  <a class="logo" href="../"><span>한</span>ハングルトモ</a>
+  <nav class="nav" aria-label="ツール"><a href="../katakana/">カタカナ変換</a><a href="../hangul-chart/">ハングル表</a><a href="../typing/">タイピング</a><a href="../numbers/">数字・時間</a><a href="../uchiwa/" class="on" aria-current="page">うちわ文字</a><a href="../hangul-name/">名前変換</a><a href="../travel/">旅行会話</a><a href="../sizes/">サイズ換算</a><a href="../age/">年齢計算</a></nav>
+</div></header>
+<main>
+  <h1>韓国語うちわ文字・カンペ作成</h1>
+  <p class="lead">フレーズを選んで名前を入れるだけで、うちわ文字やカンペボードの画像を作れます。意味と読み方も一緒に確認できます。</p>
+
+  <div class="card">
+    <h2>1. フレーズを選ぶ</h2>
+    <div class="chips" id="cats"></div>
+    <div class="plist" id="list"></div>
+  </div>
+
+  <div class="card">
+    <h2>2. 名前と文字を整える</h2>
+    <label for="name">推しの名前（ハングル・なくてもOK）</label>
+    <input type="text" id="name" maxlength="12" placeholder="例：하늘">
+    <div class="toggle">
+      <label><input type="radio" name="nm" value="call" checked> 呼びかけ（하늘아／유리야）</label>
+      <label><input type="radio" name="nm" value="plain"> 名前だけ</label>
+    </div>
+    <p class="hint">「아・야」は親しい呼び方です。年上のメンバーなどで気になる場合は「名前だけ」がおすすめです。</p>
+    <label for="txt" style="margin-top:12px">文字（改行できます）</label>
+    <textarea id="txt" rows="3" maxlength="60"></textarea>
+    <div class="read"><b id="kana"></b><br><span id="ja"></span></div>
+    <div class="btns"><button id="speak">音声で聞く</button><button id="copy">ハングルをコピー</button></div>
+  </div>
+
+  <div class="card">
+    <h2>3. デザインして保存</h2>
+    <canvas id="cv" role="img" aria-label="作成中のうちわ文字"></canvas>
+    <div class="opts">
+      <div><label for="size">形</label><select id="size">
+        <option value="sq">正方形（うちわ用）</option><option value="a4l">A4 横（カンペ）</option><option value="a4p">A4 縦</option><option value="phone">スマホ画面（縦）</option></select></div>
+      <div><label for="font">書体</label><select id="font"><option value="g">ゴシック（太字）</option><option value="s">明朝風</option></select></div>
+      <div><label for="cbg">背景</label><input type="color" id="cbg" value="#111111"></div>
+      <div><label for="cfg">文字</label><input type="color" id="cfg" value="#ff5fa2"></div>
+      <div><label for="col">ふち</label><input type="color" id="col" value="#ffffff"></div>
+      <div><label for="deco">飾り</label><select id="deco"><option value="heart">ハート</option><option value="star">星</option><option value="none">なし</option></select></div>
+    </div>
+    <div class="btns"><button class="primary" id="save">画像を保存（PNG）</button></div>
+    <p class="hint">A4は300dpi相当のサイズです。印刷するときは「実際のサイズ」を選んでください。文字の形は、お使いの端末に入っている書体によって変わります。</p>
+  </div>
+
+  <div class="card">
+    <h2>作るときのポイント</h2>
+    <ul>
+      <li><b>短いほど伝わります。</b>1行に4〜5文字、全体で2〜3行までが読みやすい目安です。</li>
+      <li><b>暗い会場では、黒い背景に明るい文字</b>がはっきり見えます。白いふちをつけると、さらに読みやすくなります。</li>
+      <li>「〜해 줘」は「〜して」というくだけた言い方です。ていねいにしたいときは「〜해 주세요（〜してください）」にします。</li>
+      <li>うちわやボードの大きさ・持ち込みのルールは、公演ごとに異なります。必ず公式の案内を確認してください。</li>
+    </ul>
+    <p class="hint">このツールは文字だけを扱い、アーティストの写真やロゴは使用しません。名前をハングルにしたいときは<a href="../hangul-name/">名前変換</a>をどうぞ。</p>
+  </div>
+  <!--more--><section class="card"><h2>ほかの無料ツール</h2><div class="more"><a href="../katakana/">韓国語カタカナ変換</a><a href="../hangul-chart/">ハングル一覧表</a><a href="../typing/">ハングルタイピング</a><a href="../numbers/">韓国語の数字・時間の読み方</a><a href="../hangul-name/">ハングル名前変換</a><a href="../travel/">旅行の指差し会話カード</a><a href="../sizes/">韓国の服・靴・下着のサイズ換算</a><a href="../age/">韓国年齢計算</a></div></section><!--/more-->
+</main>
+<footer>ハングルトモ｜入力内容は送信・保存されません<br><a href="../about/">このサイトについて</a>・<a href="../privacy/">プライバシーポリシー</a></footer>
+<script src="../assets/site.js"></script>
+<script src="../katakana/ko2kana.js"></script>
+<script src="phrases.js"></script>
+<script>
+  const $ = id => document.getElementById(id);
+  const { P, call } = Uchiwa;
+  const kana = t => Ko2Kana.convert(t.replace(/1(?=주년|위)/g, '일')).kana;
+  let cat = 0, cur = P[0].items[0];
+  const SIZE = { sq:[2000,2000], a4l:[3508,2480], a4p:[2480,3508], phone:[1080,1920] };
+
+  function phraseLines(ko) {           // 長いフレーズは語の切れ目で2〜3行に
+    const w = ko.replace(/ (줘서|줘|주세요|있어요|마|하자)(?= |$)/g, '\u00a0$1').split(' '); const lines = ['']; const max = 5;
+    w.forEach(x => {
+      const last = lines[lines.length - 1];
+      if (last && (last + x).length > max && x.replace('\u00a0', '').length > 1) lines.push(x); else lines[lines.length - 1] = last ? last + ' ' + x : x;
+    });
+    return lines.map(l => l.replace(/\u00a0/g, ' '));
+  }
+  function compose() {
+    const n = $('name').value.trim();
+    const mode = document.querySelector('input[name=nm]:checked').value;
+    const head = n ? [mode === 'call' ? call(n) : n] : [];
+    $('txt').value = head.concat(phraseLines(cur[0])).join('\n');
+    $('ja').textContent = cur[1];
+    draw();
+  }
+  function list() {
+    $('cats').innerHTML = ''; $('list').innerHTML = '';
+    P.forEach((c, i) => { const b = Site.el('button', i === cat ? 'on' : '', c.cat); b.onclick = () => { cat = i; list(); }; $('cats').append(b); });
+    P[cat].items.forEach(it => {
+      const b = Site.el('button', it === cur ? 'on' : '');
+      b.append(Site.el('span', 'lv', it[2] === 'y' ? 'ていねい' : 'タメ口'), Site.el('b', '', it[0]), Site.el('small', '', kana(it[0])), Site.el('small', '', it[1]));
+      b.onclick = () => { cur = it; list(); compose(); };
+      $('list').append(b);
+    });
+  }
+  function shape(c, kind, x, y, r) {
+    c.beginPath();
+    if (kind === 'heart') {
+      c.moveTo(x, y + r * .9); c.bezierCurveTo(x - r * 1.5, y - r * .1, x - r * .8, y - r * 1.1, x, y - r * .35);
+      c.bezierCurveTo(x + r * .8, y - r * 1.1, x + r * 1.5, y - r * .1, x, y + r * .9);
+    } else {
+      for (let i = 0; i < 10; i++) { const a = -Math.PI / 2 + i * Math.PI / 5, q = i % 2 ? r * .45 : r; c.lineTo(x + Math.cos(a) * q, y + Math.sin(a) * q); }
+    }
+    c.closePath(); c.fill();
+  }
+  function draw() {
+    const [W, H] = SIZE[$('size').value]; const cv = $('cv'); cv.width = W; cv.height = H;
+    const c = cv.getContext('2d');
+    c.fillStyle = $('cbg').value; c.fillRect(0, 0, W, H);
+    const lines = $('txt').value.split('\n').map(s => s.trim()).filter(Boolean);
+    $('kana').textContent = kana(lines.join(' '));
+    const deco = $('deco').value, m = Math.min(W, H);
+    if (deco !== 'none') {
+      c.fillStyle = $('cfg').value;
+      const r = m * .045, p = m * .085;
+      [[p, p], [W - p, p], [p, H - p], [W - p, H - p]].forEach(([x, y]) => shape(c, deco, x, y, r));
+    }
+    if (!lines.length) return;
+    const fam = $('font').value === 'g' ? '"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif' : '"Noto Serif KR","AppleMyungjo","Batang",serif';
+    const bw = W * .86, bh = H * (deco === 'none' ? .88 : .72), gap = 1.14;
+    c.font = '900 100px ' + fam;
+    const widest = Math.max(...lines.map(l => c.measureText(l).width));
+    const fs = Math.min(bw / (widest / 100 + .16), bh / (lines.length * gap));
+    c.font = '900 ' + fs + 'px ' + fam; c.textAlign = 'center'; c.textBaseline = 'middle'; c.lineJoin = 'round';
+    lines.forEach((l, i) => {
+      const y = H / 2 + (i - (lines.length - 1) / 2) * fs * gap;
+      c.strokeStyle = $('col').value; c.lineWidth = fs * .14; c.strokeText(l, W / 2, y);
+      c.fillStyle = $('cfg').value; c.fillText(l, W / 2, y);
+    });
+  }
+  $('name').addEventListener('input', compose);
+  document.querySelectorAll('input[name=nm]').forEach(x => x.addEventListener('change', compose));
+  $('txt').addEventListener('input', () => { $('ja').textContent = ''; draw(); });
+  ['size','font','cbg','cfg','col','deco'].forEach(i => $(i).addEventListener('input', draw));
+  $('speak').onclick = () => Site.speak($('txt').value.replace(/\n/g, ' '));
+  $('copy').onclick = e => Site.copy($('txt').value.replace(/\n/g, ' '), e.target);
+  $('save').onclick = () => $('cv').toBlob(b => {
+    const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = 'uchiwa.png'; a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+  });
+  if (!Site.canSpeak) $('speak').disabled = true;
+  list(); compose();
+</script>
+</body>
+</html>
