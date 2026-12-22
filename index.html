@@ -2,11 +2,12 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>ハングルトモ｜韓国語の読み方・ハングル・旅行・推し活の無料ツール集</title>
 <meta name="description" content="韓国語のカタカナ変換、ハングル一覧表、タイピング、うちわ文字作成、旅行会話カード、サイズ換算など、学習・旅行・推し活に使える無料ツール集です。登録不要で、入力データの送信・保存はありません。韓国人運営。">
 <link rel="stylesheet" href="assets/site.css">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<!--app--><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="assets/apple-touch-icon.png"><meta name="theme-color" content="#ffffff"><script defer src="assets/app.js"></script><!--/app-->
 <link rel="canonical" href="https://hanngurutomo.github.io/">
 <meta property="og:type" content="website"><meta property="og:site_name" content="ハングルトモ"><meta property="og:title" content="ハングルトモ｜韓国語の読み方・ハングル・旅行・推し活の無料ツール集">
 <meta property="og:description" content="韓国語のカタカナ変換、ハングル一覧表、タイピング、うちわ文字作成、旅行会話カード、サイズ換算など、学習・旅行・推し活に使える無料ツール集です。登録不要で、入力データの送信・保存はありません。韓国人運営。"><meta property="og:url" content="https://hanngurutomo.github.io/"><meta property="og:image" content="https://hanngurutomo.github.io/assets/og.png">
@@ -14,33 +15,73 @@
 </head>
 <body>
 <header class="site-header"><div class="in">
-  <a class="logo" href="./"><span>한</span>ハングルトモ</a>
+  <a class="logo" href="./"><img src="assets/favicon.svg" width="28" height="28" alt="">ハングルトモ</a>
   <nav class="nav" aria-label="ツール"><a href="katakana/">カタカナ変換</a><a href="hangul-chart/">ハングル表</a><a href="typing/">タイピング</a><a href="numbers/">数字・時間</a><a href="uchiwa/">うちわ文字</a><a href="hangul-name/">名前変換</a><a href="travel/">旅行会話</a><a href="sizes/">サイズ換算</a><a href="age/">年齢計算</a></nav>
 </div></header>
 <main>
-  <div class="hero">
-    <div class="big">주머니 속 한국어 친구</div>
-    <h1>ハングルトモ</h1>
-    <p class="lead">ポケットに入る韓国語のともだち。学習・旅行・推し活に使える、無料のかんたんツール集です。<br>すべてブラウザ上で動作し、入力した内容は送信・保存されません。</p>
-  </div>
+  <section class="hero">
+    <h1>韓国のともだちを、ポケットに。</h1>
+    <p class="lead">読み方・旅行会話・推し活に使える<br>無料の韓国語ツール</p>
+    <div class="scene">
+      <button class="bubble" id="bubble" aria-live="polite" title="タップで次のひとこと"><small>今日のひとこと</small><b id="dk" lang="ko">안녕!</b><span id="dy">アンニョン</span><span id="dj">やあ！</span></button>
+      <button class="friend" id="friend" aria-label="ともだちに話してもらう">
+        <svg viewBox="0 0 320 250" aria-hidden="true">
+          <path d="M40 150h240v60a40 40 0 0 1-40 40H80a40 40 0 0 1-40-40z" fill="#8f1f47"/>
+          <g class="pop">
+            <g class="wave"><path d="M212 128q34-10 40-46" fill="none" stroke="#1d1b26" stroke-width="7" stroke-linecap="round"/><circle cx="253" cy="76" r="13" fill="#fff" stroke="#1d1b26" stroke-width="6"/></g>
+            <rect x="136" y="14" width="48" height="17" rx="8.500" fill="#4263eb"/><rect x="96" y="40" width="128" height="19" rx="9.500" fill="#4263eb"/>
+            <circle cx="160" cy="124" r="60" fill="#fff" stroke="#1d1b26" stroke-width="7"/>
+            <g class="eyes" fill="#1d1b26"><circle cx="138" cy="116" r="6.500"/><circle cx="182" cy="116" r="6.500"/></g>
+            <g fill="#ffb3cc"><circle cx="122" cy="133" r="9"/><circle cx="198" cy="133" r="9"/></g>
+            <path d="M147 133q13 14 26 0" fill="none" stroke="#1d1b26" stroke-width="6" stroke-linecap="round"/>
+          </g>
+          <path d="M34 162q126 26 252 0v48a40 40 0 0 1-40 40H74a40 40 0 0 1-40-40z" fill="#d6336c"/><path d="M46 178q114 22 228 0" fill="none" stroke="#ffc2d6" stroke-width="4" stroke-dasharray="10 8" stroke-linecap="round"/><g fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"><path d="M153 200h14M142 210h36"/><circle cx="160" cy="226" r="9"/></g>
+          <path d="M108 172q-4-14 6-18t14 6l2 14" fill="#fff" stroke="#1d1b26" stroke-width="6" stroke-linejoin="round"/>
+        </svg>
+      </button>
+    </div>
+    <form class="ask" id="ask"><label for="q">ハングルの読み方をカタカナで調べる</label><div><input type="text" id="q" maxlength="300" placeholder="例：보고 싶어" enterkeyhint="go" autocomplete="off"><button class="primary">読む</button></div></form>
+  </section>
 
-  <div class="tools">
-    <a class="tool" href="katakana/"><div class="ic">가→カ</div><b>韓国語カタカナ変換</b><small>連音化・鼻音化などを反映し、実際の発音に近い読み方をカタカナで表示。音声でも確認できます。</small></a>
-    <a class="tool" href="hangul-chart/"><div class="ic">가나다</div><b>ハングル一覧表</b><small>母音・子音・パッチムの読み方。タップで音声、印刷もできます。</small></a>
-    <a class="tool" href="typing/"><div class="ic">ㅎㅏㄴ</div><b>ハングルタイピング</b><small>韓国語キーボードの配列を、キー練習と灯籠ゲームで覚えられます。</small></a>
-    <a class="tool" href="numbers/"><div class="ic">숫자</div><b>韓国語の数字・時間の読み方</b><small>時間・日付・ウォン・年齢・個数の読み方をハングルとカタカナで。読み方クイズつき。</small></a>
-    <a class="tool" href="uchiwa/"><div class="ic">사랑해</div><b>うちわ文字・カンペ作成</b><small>応援フレーズを選んで、推しの名前入りの画像を作れます。</small></a>
-    <a class="tool" href="hangul-name/"><div class="ic">이름</div><b>ハングル名前変換</b><small>自分の名前を韓国語で書くと？ 名前カード画像も作れます。</small></a>
-    <a class="tool" href="travel/"><div class="ic">이거요</div><b>旅行の指差し会話カード</b><small>画面を見せるだけで伝わる韓国語フレーズ。食物アレルギーカードつき。</small></a>
-    <a class="tool" href="sizes/"><div class="ic">55·66</div><b>韓国の服・靴・下着のサイズ換算</b><small>ブラ（75B⇔B75）・服・パンツ・靴の韓国サイズを日本サイズに。実寸からも計算できます。</small></a>
-    <a class="tool" href="age/"><div class="ic">몇 살?</div><b>韓国年齢計算</b><small>満年齢・数え年・干支と、오빠・언니などの呼び方がわかります。</small></a>
-  </div>
+  <!--tools--><section class="grp"><h2>学ぶ</h2><div class="tools">
+<a class="tool" href="katakana/"><div class="ic">가→カ</div><b>韓国語カタカナ変換</b><small>連音化・鼻音化などを反映し、実際の発音に近い読み方をカタカナで表示。音声でも確認できます。</small></a>
+<a class="tool" href="hangul-chart/"><div class="ic">가나다</div><b>ハングル一覧表</b><small>母音・子音・パッチムの読み方。タップで音声、印刷もできます。</small></a>
+<a class="tool" href="typing/"><div class="ic">ㅎㅏㄴ</div><b>ハングルタイピング</b><small>韓国語キーボードの配列を、キー練習と灯籠ゲームで覚えられます。</small></a>
+<a class="tool" href="numbers/"><div class="ic">숫자</div><b>韓国語の数字・時間の読み方</b><small>時間・日付・ウォン・年齢・個数の読み方をハングルとカタカナで。読み方クイズつき。</small></a>
+</div></section><section class="grp"><h2>旅行・買い物</h2><div class="tools">
+<a class="tool" href="travel/"><div class="ic">이거요</div><b>旅行の指差し会話カード</b><small>画面を見せるだけで伝わる韓国語フレーズ。食物アレルギーカードつき。</small></a>
+<a class="tool" href="sizes/"><div class="ic">55·66</div><b>韓国の服・靴・下着のサイズ換算</b><small>ブラ（75B⇔B75）・服・パンツ・靴の韓国サイズを日本サイズに。実寸からも計算できます。</small></a>
+</div></section><section class="grp"><h2>推し活</h2><div class="tools">
+<a class="tool" href="uchiwa/"><div class="ic">사랑해</div><b>うちわ文字・カンペ作成</b><small>応援フレーズを選んで、推しの名前入りの画像を作れます。</small></a>
+<a class="tool" href="hangul-name/"><div class="ic">이름</div><b>ハングル名前変換</b><small>自分の名前を韓国語で書くと？ 名前カード画像も作れます。</small></a>
+<a class="tool" href="age/"><div class="ic">몇 살?</div><b>韓国年齢計算</b><small>満年齢・数え年・干支と、오빠・언니などの呼び方がわかります。</small></a>
+</div></section><!--/tools-->
+  <!--ad:mid--><aside class="ad" data-ad="mid" aria-label="広告" hidden></aside><!--/ad-->
 
-  <div class="card" style="margin-top:24px">
+  <section class="card" id="install">
+    <h2>ホーム画面に入れておく</h2>
+    <p>アプリのようにすぐ開けて、電波のない場所でも使えます。</p>
+    <p class="hint" id="installTip">ブラウザのメニューから「ホーム画面に追加」または「アプリをインストール」を選んでください。</p>
+    <div class="btns"><button class="primary" id="installBtn" hidden>ホーム画面に追加</button></div>
+  </section>
+  <section class="card">
     <h2>このサイトについて</h2>
-    <p>韓国語を勉強している方、韓国旅行や推し活を楽しむ方のために、韓国人運営者が制作している無料ツール集です。韓国語の発音ルールや日本語のハングル表記は、韓国の国立国語院の規範をもとにしています。</p>
-  </div>
+    <p>韓国語を勉強している方、韓国旅行や推し活を楽しむ方のために、韓国人運営者が制作している無料ツール集です。登録は不要で、入力した内容は送信・保存されません。発音ルールや日本語のハングル表記は、韓国の国立国語院の規範をもとにしています。</p>
+  </section>
 </main>
 <footer>ハングルトモ｜入力内容は送信・保存されません<br><a href="about/">このサイトについて</a>・<a href="privacy/">プライバシーポリシー</a></footer>
+<!--tab--><nav class="tabbar" aria-label="メインメニュー"><a href="./" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11 12 4l8 7v9h-5v-6H9v6H4z"/></svg>ホーム</a><a href="katakana/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h7a2 2 0 0 1 1 1 2 2 0 0 1 1-1h7v14h-7a2 2 0 0 0-1 1 2 2 0 0 0-1-1H4zM12 6v13"/></svg>読み方</a><a href="travel/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16v12H4zM9 8V4h6v4M9 8v12M15 8v12"/></svg>旅行</a><a href="uchiwa/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20S4 15 4 9a4 4 0 0 1 8-1 4 4 0 0 1 8 1c0 6-8 11-8 11z"/></svg>推し活</a><a href="typing/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h18v11H3zM7 11h.01M11 11h.01M15 11h.01M8 15h8"/></svg>タイピング</a></nav><!--/tab-->
+<script src="assets/site.js"></script>
+<script src="katakana/ko2kana.js"></script>
+<script src="assets/daily.js"></script>
+<script>
+  const $ = id => document.getElementById(id), n = new Date();
+  let i = Math.floor(Date.UTC(n.getFullYear(), n.getMonth(), n.getDate()) / 864e5) % DAILY.length;
+  function show() { const [ko, ja] = DAILY[i]; $('dk').textContent = ko; $('dy').textContent = Ko2Kana.convert(ko).kana; $('dj').textContent = ja; }
+  $('bubble').onclick = () => { i = (i + 1) % DAILY.length; show(); };
+  $('friend').onclick = () => { Site.speak(DAILY[i][0]); $('friend').classList.remove('hop'); void $('friend').offsetWidth; $('friend').classList.add('hop'); };
+  $('ask').onsubmit = e => { e.preventDefault(); const v = $('q').value.trim(); location.href = 'katakana/' + (v ? '#q=' + encodeURIComponent(v) : ''); };
+  show();
+</script>
 </body>
 </html>

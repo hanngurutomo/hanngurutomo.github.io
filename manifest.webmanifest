@@ -1,0 +1,14 @@
+{
+  "id": "/", "name": "ハングルトモ", "short_name": "ハングルトモ", "lang": "ja", "dir": "ltr",
+  "description": "ポケットに入る韓国のともだち。韓国語の読み方・旅行会話・推し活ツール集",
+  "start_url": "/", "scope": "/", "display": "standalone", "orientation": "any",
+  "background_color": "#fff0f6", "theme_color": "#ffffff", "categories": ["education", "travel"],
+  "icons": [
+    { "src": "/assets/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/assets/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "/assets/icon-maskable.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "読み方を調べる", "url": "/katakana/" }, { "name": "旅行会話カード", "url": "/travel/" }, { "name": "うちわ文字を作る", "url": "/uchiwa/" }
+  ]
+}
