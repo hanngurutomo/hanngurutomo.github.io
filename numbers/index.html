@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>韓国語の数字・時間の読み方変換｜漢数詞と固有数詞をカタカナで【無料】</title>
+<meta name="description" content="数字・時間・日付・金額（ウォン）・年齢・個数を入力すると、韓国語の読み方をハングルとカタカナで表示する無料ツールです。漢数詞と固有数詞の使い分けもわかり、音声確認や読み方クイズにも対応。">
+<link rel="stylesheet" href="../assets/site.css">
+<style>
+  .tabs { display:flex; flex-wrap:wrap; gap:6px; margin-bottom:14px; }
+  .tabs button { padding:6px 14px; }
+  .tabs button.on { background:var(--accent); color:#fff; }
+  .row { display:flex; gap:8px; align-items:center; flex-wrap:wrap; }
+  .row input { width:auto; flex:1; min-width:120px; font-family:var(--jp); }
+  .row select { font:inherit; padding:10px; border:2px solid var(--line); border-radius:12px; }
+  .out { text-align:center; padding:16px 0 4px; }
+  .ko-big { font-family:var(--ko); font-size:2rem; font-weight:800; word-break:keep-all; min-height:1.3em; }
+  .kana { font-size:1.3rem; margin-top:4px; }
+  .pron { font-family:var(--ko); color:var(--sub); font-size:.95rem; }
+  .alt { margin-top:10px; font-size:.95rem; }
+  .note { font-size:.85rem; color:var(--sub); margin-top:8px; }
+  .quiz-q { font-size:1.3rem; font-weight:700; text-align:center; margin:8px 0; }
+  .quiz-a { text-align:center; display:none; }
+  .score { text-align:center; color:var(--sub); font-size:.85rem; }
+  .usage td:first-child { white-space:nowrap; }
+</style>
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="canonical" href="https://hanngurutomo.github.io/numbers/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="ハングルトモ"><meta property="og:title" content="韓国語の数字・時間の読み方変換｜漢数詞と固有数詞をカタカナで【無料】">
+<meta property="og:description" content="数字・時間・日付・金額（ウォン）・年齢・個数を入力すると、韓国語の読み方をハングルとカタカナで表示する無料ツールです。漢数詞と固有数詞の使い分けもわかり、音声確認や読み方クイズにも対応。"><meta property="og:url" content="https://hanngurutomo.github.io/numbers/"><meta property="og:image" content="https://hanngurutomo.github.io/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+<body>
+<header class="site-header"><div class="in">
+  <a class="logo" href="../"><span>한</span>ハングルトモ</a>
+  <nav class="nav" aria-label="ツール"><a href="../katakana/">カタカナ変換</a><a href="../hangul-chart/">ハングル表</a><a href="../typing/">タイピング</a><a href="../numbers/" class="on" aria-current="page">数字・時間</a><a href="../uchiwa/">うちわ文字</a><a href="../hangul-name/">名前変換</a><a href="../travel/">旅行会話</a><a href="../sizes/">サイズ換算</a><a href="../age/">年齢計算</a></nav>
+</div></header>
+<main>
+  <h1>韓国語の数字・時間の読み方</h1>
+  <p class="lead">数字を入れると、韓国語での読み方をハングルとカタカナで表示します。韓国語の数詞には「漢数詞（일・이・삼）」と「固有数詞（하나・둘・셋）」の2種類があり、時間・年齢・個数などに応じて使い分けます。</p>
+
+  <div class="card">
+    <div class="tabs" id="tabs">
+      <button data-m="num" class="on">数字</button>
+      <button data-m="time">時間</button>
+      <button data-m="date">日付</button>
+      <button data-m="price">金額（ウォン）</button>
+      <button data-m="age">年齢</button>
+      <button data-m="count">個数</button>
+    </div>
+    <div class="row" id="inputs"></div>
+    <div class="out">
+      <div class="ko-big" id="ko" aria-live="polite"></div>
+      <div class="kana" id="kana"></div>
+      <div class="pron" id="pron"></div>
+      <div class="alt" id="alt"></div>
+      <div class="note" id="note"></div>
+      <div class="btns">
+        <button class="primary" id="speak">音声で聞く</button>
+        <button id="copy">ハングルをコピー</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>読み方クイズ</h2>
+    <div class="tabs" id="qtabs">
+      <button data-q="mix" class="on">ミックス</button>
+      <button data-q="time">時間</button>
+      <button data-q="price">金額</button>
+      <button data-q="age">年齢</button>
+      <button data-q="date">日付</button>
+    </div>
+    <div class="quiz-q" id="qq"></div>
+    <div class="quiz-a" id="qa">
+      <div class="ko-big" id="qko"></div>
+      <div class="kana" id="qkana"></div>
+    </div>
+    <div class="btns">
+      <button class="primary" id="qshow">答えを見る</button>
+      <button id="qok" style="display:none">正解できた</button>
+      <button id="qng" style="display:none">まちがえた</button>
+    </div>
+    <div class="score" id="qscore"></div>
+  </div>
+
+  <div class="card">
+    <h2>漢数詞と固有数詞の使い分け</h2>
+    <table class="usage">
+      <tr><th>使う場面</th><th>数詞</th><th>例</th></tr>
+      <tr><td>時（〇時）</td><td>固有数詞</td><td class="ko">세 시（3時）</td></tr>
+      <tr><td>分・秒</td><td>漢数詞</td><td class="ko">삼십 분（30分）</td></tr>
+      <tr><td>年・月・日</td><td>漢数詞</td><td class="ko">이천이십육 년 유월 십 일</td></tr>
+      <tr><td>金額（ウォン）</td><td>漢数詞</td><td class="ko">만 원（1万ウォン）</td></tr>
+      <tr><td>年齢（〇歳・会話）</td><td>固有数詞＋살</td><td class="ko">스무 살（20歳）</td></tr>
+      <tr><td>年齢（書類・かたい表現）</td><td>漢数詞＋세</td><td class="ko">이십 세（20歳）</td></tr>
+      <tr><td>個数（〇個・〇人・〇杯）</td><td>固有数詞</td><td class="ko">세 개、두 명、한 잔</td></tr>
+    </table>
+    <h2 style="margin-top:16px">覚えておきたいポイント</h2>
+    <ul>
+      <li>固有数詞の「하나・둘・셋・넷・스물」は、後ろに助数詞がつくと「한・두・세・네・스무」になります。</li>
+      <li>「1万」は「일만」ではなく「만」と言います。</li>
+      <li>6月は「육월」ではなく「유월」、10月は「십월」ではなく「시월」です。</li>
+      <li>「16」は「십육」と書きますが、発音は［심뉵］です。</li>
+      <li>固有数詞は基本的に99まで使います。100以上の数は漢数詞で表します（例：백한 개＝101個）。</li>
+    </ul>
+  </div>
+  <!--more--><section class="card"><h2>ほかの無料ツール</h2><div class="more"><a href="../katakana/">韓国語カタカナ変換</a><a href="../hangul-chart/">ハングル一覧表</a><a href="../typing/">ハングルタイピング</a><a href="../uchiwa/">うちわ文字・カンペ作成</a><a href="../hangul-name/">ハングル名前変換</a><a href="../travel/">旅行の指差し会話カード</a><a href="../sizes/">韓国の服・靴・下着のサイズ換算</a><a href="../age/">韓国年齢計算</a></div></section><!--/more-->
+</main>
+<footer>ハングルトモ｜入力内容は送信・保存されません<br><a href="../about/">このサイトについて</a>・<a href="../privacy/">プライバシーポリシー</a></footer>
+<script src="../katakana/ko2kana.js"></script>
+<script src="numbers.js"></script>
+<script>
+  const $ = id => document.getElementById(id);
+  const kana = s => Ko2Kana.convert(s).kana;
+  const pronOf = s => Ko2Kana.convert(s).pron;
+  const COUNTERS = [['개','個'],['명','人'],['잔','杯'],['병','本（瓶）'],['권','冊'],['장','枚'],['마리','匹・頭']];
+  const FORMS = {
+    num:   '<input id="n" type="number" min="0" max="9999999999999" value="12345" aria-label="数字">',
+    time:  '<input id="t" type="time" value="15:30" aria-label="時間">',
+    date:  '<input id="d" type="date" value="2026-06-10" aria-label="日付">',
+    price: '<input id="n" type="number" min="0" max="9999999999999" value="35000" aria-label="金額"><span>ウォン</span>',
+    age:   '<input id="n" type="number" min="1" max="150" value="20" aria-label="年齢"><span>歳</span>',
+    count: '<input id="n" type="number" min="1" max="999" value="3" aria-label="個数"><select id="c">' + COUNTERS.map(([k,j]) => `<option value="${k}">${j}（${k}）</option>`).join('') + '</select>',
+  };
+  let mode = 'num', cur = null;
+
+  function setOut(r, note, alt) {
+    cur = r;
+    $('ko').textContent = r ? r.text : '';
+    $('kana').textContent = r ? kana(r.pron) : '';
+    const p = r ? pronOf(r.pron) : '';
+    $('pron').textContent = r && p.replace(/ /g, '') !== r.text.replace(/ /g, '') ? '発音：[' + p + ']' : '';
+    $('alt').textContent = alt || '';
+    $('note').textContent = note || '';
+  }
+  function render() {
+    const n = $('n') ? Number($('n').value) : NaN;
+    if (mode === 'num') {
+      if (!(n >= 0) || n > 9999999999999) return setOut(null, '0〜9兆9999億の範囲で入力してください。');
+      const s = KoNum.sino(n);
+      const nat = n >= 1 && n <= 99 ? KoNum.native(n) : null;
+      setOut(s, '漢数詞の読み方です。', nat ? '固有数詞：' + nat.text + '（' + kana(nat.pron) + '）' : '');
+    } else if (mode === 'time') {
+      const [h, m] = ($('t').value || '').split(':').map(Number);
+      if (isNaN(h)) return setOut(null);
+      const r = KoNum.time(h, m);
+      setOut(r, '「時」は固有数詞、「分」は漢数詞で読みます。午前は오전、午後は오후です。', r.alt ? '30分は「반（半）」とも言います：' + r.alt.text + '（' + kana(r.alt.pron) + '）' : '');
+    } else if (mode === 'date') {
+      const [y, mo, d] = ($('d').value || '').split('-').map(Number);
+      if (!y) return setOut(null);
+      setOut(KoNum.date(y, mo, d), '年・月・日はすべて漢数詞です。6月＝유월、10月＝시월に注意。');
+    } else if (mode === 'price') {
+      if (!(n >= 0) || n > 9999999999999) return setOut(null, '金額を入力してください。');
+      setOut(KoNum.price(n), '金額は漢数詞で読みます。1万ウォンは「일만」ではなく「만 원」。');
+    } else if (mode === 'age') {
+      if (!(n >= 1) || n > 150) return setOut(null, '1〜150で入力してください。');
+      const a = KoNum.age(n);
+      setOut(a.native, '会話では固有数詞＋「살」を使います。', 'かたい表現：' + a.sino.text + '（' + kana(a.sino.pron) + '）');
+    } else if (mode === 'count') {
+      if (!(n >= 1) || n > 999) return setOut(null, '1〜999で入力してください。');
+      setOut(KoNum.count(n, $('c').value), '個数・人数などは固有数詞で数えます。');
+    }
+  }
+  function setMode(m) {
+    mode = m;
+    [...$('tabs').children].forEach(b => b.classList.toggle('on', b.dataset.m === m));
+    $('inputs').innerHTML = FORMS[m];
+    $('inputs').querySelectorAll('input,select').forEach(el => el.addEventListener('input', render));
+    render();
+  }
+  $('tabs').onclick = e => { if (e.target.dataset.m) setMode(e.target.dataset.m); };
+
+  const canSpeak = 'speechSynthesis' in window;
+  function speak(text) {
+    if (!canSpeak || !text) return;
+    speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(text); u.lang = 'ko-KR'; u.rate = 0.85;
+    const ko = speechSynthesis.getVoices().find(v => v.lang && v.lang.startsWith('ko')); if (ko) u.voice = ko;
+    speechSynthesis.speak(u);
+  }
+  if (!canSpeak) $('speak').disabled = true;
+  $('speak').onclick = () => cur && speak(cur.text);
+  $('copy').onclick = async () => {
+    if (!cur) return;
+    try { await navigator.clipboard.writeText(cur.text); $('copy').textContent = 'コピーしました'; }
+    catch { $('copy').textContent = 'コピーできませんでした'; }
+    setTimeout(() => $('copy').textContent = 'ハングルをコピー', 1500);
+  };
+
+  // ── クイズ ──
+  let qmode = 'mix', q = null, ok = 0, total = 0;
+  const rnd = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
+  const GEN = {
+    time: () => { const h = rnd(0, 23), m = [0, 5, 10, 15, 20, 30, 45, 50][rnd(0, 7)]; return { q: `${h}時${m ? m + '分' : ''}`, a: KoNum.time(h, m) }; },
+    price: () => { const n = [rnd(1, 9) * 1000, rnd(1, 99) * 1000, rnd(1, 50) * 10000, rnd(10, 99) * 100][rnd(0, 3)]; return { q: `${n.toLocaleString()}ウォン`, a: KoNum.price(n) }; },
+    age: () => { const n = rnd(1, 60); return { q: `${n}歳（会話）`, a: KoNum.age(n).native }; },
+    date: () => { const mo = rnd(1, 12), d = rnd(1, 28); return { q: `${mo}月${d}日`, a: KoNum.date(0, mo, d) }; },
+  };
+  function nextQ() {
+    const keys = Object.keys(GEN);
+    const k = qmode === 'mix' ? keys[rnd(0, keys.length - 1)] : qmode;
+    q = GEN[k]();
+    $('qq').textContent = q.q + 'を韓国語で言うと？';
+    $('qko').textContent = q.a.text; $('qkana').textContent = kana(q.a.pron);
+    $('qa').style.display = 'none'; $('qshow').style.display = ''; $('qok').style.display = 'none'; $('qng').style.display = 'none';
+  }
+  $('qshow').onclick = () => { $('qa').style.display = 'block'; $('qshow').style.display = 'none'; $('qok').style.display = ''; $('qng').style.display = ''; speak(q.a.text); };
+  const mark = good => { total++; if (good) ok++; $('qscore').textContent = `${total}問中 ${ok}問正解`; nextQ(); };
+  $('qok').onclick = () => mark(true);
+  $('qng').onclick = () => mark(false);
+  $('qtabs').onclick = e => { if (!e.target.dataset.q) return; qmode = e.target.dataset.q; [...$('qtabs').children].forEach(b => b.classList.toggle('on', b === e.target)); nextQ(); };
+
+  setMode('num');
+  nextQ();
+</script>
+</body>
+</html>
