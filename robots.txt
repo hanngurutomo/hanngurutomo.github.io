@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://hanngurutomo.github.io/sitemap.xml
