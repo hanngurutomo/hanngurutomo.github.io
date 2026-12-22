@@ -2,7 +2,7 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>韓国語カタカナ変換｜ハングルの読み方・発音ルール解説【無料】</title>
 <meta name="description" content="ハングルを入力するだけで、連音化・鼻音化・濃音化などの発音ルールを反映したカタカナの読み方を表示する無料ツールです。発音が変わった理由の解説や音声確認にも対応。登録不要・ブラウザ完結で安心して使えます。">
 <link rel="stylesheet" href="../assets/site.css">
@@ -20,6 +20,7 @@
   .tag { display:inline-block; background:var(--soft); color:var(--accent); border-radius:6px; padding:0 6px; font-size:.8rem; font-weight:700; margin-right:6px; }
 </style>
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<!--app--><link rel="manifest" href="../manifest.webmanifest"><link rel="apple-touch-icon" href="../assets/apple-touch-icon.png"><meta name="theme-color" content="#ffffff"><script defer src="../assets/app.js"></script><!--/app-->
 <link rel="canonical" href="https://hanngurutomo.github.io/katakana/">
 <meta property="og:type" content="website"><meta property="og:site_name" content="ハングルトモ"><meta property="og:title" content="韓国語カタカナ変換｜ハングルの読み方・発音ルール解説【無料】">
 <meta property="og:description" content="ハングルを入力するだけで、連音化・鼻音化・濃音化などの発音ルールを反映したカタカナの読み方を表示する無料ツールです。発音が変わった理由の解説や音声確認にも対応。登録不要・ブラウザ完結で安心して使えます。"><meta property="og:url" content="https://hanngurutomo.github.io/katakana/"><meta property="og:image" content="https://hanngurutomo.github.io/assets/og.png">
@@ -27,7 +28,7 @@
 </head>
 <body>
 <header class="site-header"><div class="in">
-  <a class="logo" href="../"><span>한</span>ハングルトモ</a>
+  <a class="logo" href="../"><img src="../assets/favicon.svg" width="28" height="28" alt="">ハングルトモ</a>
   <nav class="nav" aria-label="ツール"><a href="../katakana/" class="on" aria-current="page">カタカナ変換</a><a href="../hangul-chart/">ハングル表</a><a href="../typing/">タイピング</a><a href="../numbers/">数字・時間</a><a href="../uchiwa/">うちわ文字</a><a href="../hangul-name/">名前変換</a><a href="../travel/">旅行会話</a><a href="../sizes/">サイズ換算</a><a href="../age/">年齢計算</a></nav>
 </div></header>
 <main>
@@ -57,9 +58,10 @@
     <ul class="rules" id="rules"></ul>
   </div>
 
+  <!--ad:mid--><aside class="ad" data-ad="mid" aria-label="広告" hidden></aside><!--/ad-->
   <div class="card">
     <h2>発音ルールのかんたん解説</h2>
-    <table>
+    <table class="stack">
       <tr><th>ルール</th><th>内容</th><th>例</th></tr>
       <tr><td>連音化</td><td>ㅇ・ㅎ以外のパッチムの次が母音（「ㅇ」で始まる文字）のとき、パッチムが次の文字に移って読まれる（※一部例外あり）</td><td class="ko">한국어 → [한구거]</td></tr>
       <tr><td>鼻音化</td><td>ㄱ・ㄷ・ㅂ（および同じ代表音になるパッチム）の次にㄴ・ㅁが来ると、それぞれㅇ・ㄴ・ㅁの音になる</td><td class="ko">합니다 → [함니다]</td></tr>
@@ -81,6 +83,7 @@
   <!--more--><section class="card"><h2>ほかの無料ツール</h2><div class="more"><a href="../hangul-chart/">ハングル一覧表</a><a href="../typing/">ハングルタイピング</a><a href="../numbers/">韓国語の数字・時間の読み方</a><a href="../uchiwa/">うちわ文字・カンペ作成</a><a href="../hangul-name/">ハングル名前変換</a><a href="../travel/">旅行の指差し会話カード</a><a href="../sizes/">韓国の服・靴・下着のサイズ換算</a><a href="../age/">韓国年齢計算</a></div></section><!--/more-->
 </main>
 <footer>ハングルトモ｜入力内容は送信・保存されません<br><a href="../about/">このサイトについて</a>・<a href="../privacy/">プライバシーポリシー</a></footer>
+<!--tab--><nav class="tabbar" aria-label="メインメニュー"><a href="../"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11 12 4l8 7v9h-5v-6H9v6H4z"/></svg>ホーム</a><a href="../katakana/" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h7a2 2 0 0 1 1 1 2 2 0 0 1 1-1h7v14h-7a2 2 0 0 0-1 1 2 2 0 0 0-1-1H4zM12 6v13"/></svg>読み方</a><a href="../travel/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16v12H4zM9 8V4h6v4M9 8v12M15 8v12"/></svg>旅行</a><a href="../uchiwa/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20S4 15 4 9a4 4 0 0 1 8-1 4 4 0 0 1 8 1c0 6-8 11-8 11z"/></svg>推し活</a><a href="../typing/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h18v11H3zM7 11h.01M11 11h.01M15 11h.01M8 15h8"/></svg>タイピング</a></nav><!--/tab-->
 <script src="ko2kana.js"></script>
 <script>
   const $ = id => document.getElementById(id);
@@ -127,7 +130,7 @@
     speechSynthesis.speak(u);
   };
 
-  const q = new URLSearchParams(location.search).get('q');
+  const q = new URLSearchParams(location.hash.slice(1)).get('q'); // # 以降はサーバーに送られない
   $('src').value = q ? q.slice(0, 300) : '감사합니다';
   render();
 </script>
