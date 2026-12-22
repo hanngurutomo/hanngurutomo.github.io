@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>韓国旅行の指差し会話カード｜見せるだけの韓国語フレーズ【無料】</title>
+<meta name="description" content="韓国旅行でそのまま画面を見せて使える、指差し会話カードです。食堂・カフェ・買い物・タクシー・ホテル・トラブルのフレーズを大きなハングルで表示。カタカナの読み方と音声、食物アレルギーカードつき。">
+<link rel="stylesheet" href="../assets/site.css">
+<style>
+  .cards { display:grid; grid-template-columns:repeat(auto-fill,minmax(220px,1fr)); gap:10px; }
+  .cards button { border:1px solid var(--line); border-radius:14px; color:var(--ink); text-align:left; padding:14px; line-height:1.5; }
+  .cards b { display:block; } .cards .k { font-family:var(--ko); display:block; color:var(--accent); font-weight:700; } .cards small { color:var(--sub); }
+  dialog { border:0; padding:0; width:100vw; height:100vh; height:100dvh; max-width:none; max-height:none; background:#fff; color:var(--ink); }
+  .show { min-height:100%; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:14px; padding:24px 18px; text-align:center; }
+  .show .k { font-family:var(--ko); font-weight:800; font-size:clamp(2.2rem,10vw,5.2rem); line-height:1.35; word-break:keep-all; white-space:pre-line; }
+  .show .k.long { font-size:clamp(1.6rem,6.4vw,3.4rem); }
+  .show .y { font-size:1.05rem; color:var(--sub); } .show .j { font-size:1.1rem; }
+  .al { display:flex; flex-wrap:wrap; gap:6px; }
+  .al button { color:var(--ink); border-color:var(--line); } .al button.on { background:var(--accent); color:#fff; border-color:var(--accent); }
+</style>
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="canonical" href="https://hanngurutomo.github.io/travel/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="ハングルトモ"><meta property="og:title" content="韓国旅行の指差し会話カード｜見せるだけの韓国語フレーズ【無料】">
+<meta property="og:description" content="韓国旅行でそのまま画面を見せて使える、指差し会話カードです。食堂・カフェ・買い物・タクシー・ホテル・トラブルのフレーズを大きなハングルで表示。カタカナの読み方と音声、食物アレルギーカードつき。"><meta property="og:url" content="https://hanngurutomo.github.io/travel/"><meta property="og:image" content="https://hanngurutomo.github.io/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+<body>
+<header class="site-header"><div class="in">
+  <a class="logo" href="../"><span>한</span>ハングルトモ</a>
+  <nav class="nav" aria-label="ツール"><a href="../katakana/">カタカナ変換</a><a href="../hangul-chart/">ハングル表</a><a href="../typing/">タイピング</a><a href="../numbers/">数字・時間</a><a href="../uchiwa/">うちわ文字</a><a href="../hangul-name/">名前変換</a><a href="../travel/" class="on" aria-current="page">旅行会話</a><a href="../sizes/">サイズ換算</a><a href="../age/">年齢計算</a></nav>
+</div></header>
+<main>
+  <h1>韓国旅行の指差し会話カード</h1>
+  <p class="lead">カードをタップすると、ハングルが大きく表示されます。そのまま相手に画面を見せてください。</p>
+  <div class="card">
+    <div class="chips" id="cats"></div>
+    <div class="cards" id="list"></div>
+  </div>
+  <div class="card">
+    <h2>食物アレルギーカード</h2>
+    <p class="hint" style="margin-top:0">当てはまるものを選んでください（複数可）。</p>
+    <div class="al" id="al"></div>
+    <div class="btns"><button class="primary" id="alshow" disabled>カードを表示する</button></div>
+    <p class="hint">お店の返答だけで安全が保証されるわけではありません。だし・ソース・調理器具からの混入もあります。症状が重い方は、専門の翻訳カードや医師の指示を優先してください。</p>
+  </div>
+  <div class="card">
+    <h2>韓国で困ったときの電話番号</h2>
+    <table>
+      <tr><td><b>112</b></td><td>警察</td></tr>
+      <tr><td><b>119</b></td><td>消防・救急</td></tr>
+      <tr><td><b>1330</b></td><td>韓国観光公社の観光案内電話（日本語対応あり）</td></tr>
+    </table>
+    <p class="hint">番号や対応時間は変わることがあります。旅行の前に公式サイトでご確認ください。</p>
+  </div>
+  <div class="card">
+    <h2>そのまま使えるひとこと</h2>
+    <p>お店の人を呼ぶときは「<span class="ko">저기요</span>（チョギヨ＝すみません）」。最後に「<span class="ko">감사합니다</span>（カムサハムニダ＝ありがとうございます）」を添えると、ていねいな印象になります。注文は、メニューを指差しながら「<span class="ko">이거 주세요</span>（イゴ ジュセヨ＝これください）」で十分に伝わります。</p>
+  </div>
+  <!--more--><section class="card"><h2>ほかの無料ツール</h2><div class="more"><a href="../katakana/">韓国語カタカナ変換</a><a href="../hangul-chart/">ハングル一覧表</a><a href="../typing/">ハングルタイピング</a><a href="../numbers/">韓国語の数字・時間の読み方</a><a href="../uchiwa/">うちわ文字・カンペ作成</a><a href="../hangul-name/">ハングル名前変換</a><a href="../sizes/">韓国の服・靴・下着のサイズ換算</a><a href="../age/">韓国年齢計算</a></div></section><!--/more-->
+</main>
+<footer>ハングルトモ｜入力内容は送信・保存されません<br><a href="../about/">このサイトについて</a>・<a href="../privacy/">プライバシーポリシー</a></footer>
+<dialog id="dlg"><div class="show">
+  <div class="k" id="dk" lang="ko"></div><div class="y" id="dy"></div><div class="j" id="dj"></div>
+  <div class="btns"><button class="primary" id="dsp">音声で聞かせる</button><button id="dcl">とじる</button></div>
+</div></dialog>
+<script src="../assets/site.js"></script>
+<script src="../katakana/ko2kana.js"></script>
+<script src="cards.js"></script>
+<script>
+  const $ = id => document.getElementById(id);
+  const kana = s => Ko2Kana.convert(s).kana;
+  let cat = 0; const picked = new Set();
+  function show(ko, ja) {
+    $('dk').textContent = ko; $('dk').classList.toggle('long', ko.length > 24);
+    $('dy').textContent = kana(ko.replace(/\n/g, ' ')); $('dj').textContent = ja; $('dlg').showModal();
+  }
+  function list() {
+    $('cats').innerHTML = ''; $('list').innerHTML = '';
+    Travel.C.forEach((c, i) => { const b = Site.el('button', i === cat ? 'on' : '', c.cat); b.onclick = () => { cat = i; list(); }; $('cats').append(b); });
+    Travel.C[cat].items.forEach(([ko, ja]) => {
+      const b = Site.el('button'); b.append(Site.el('b', '', ja), Site.el('span', 'k', ko), Site.el('small', '', kana(ko)));
+      b.onclick = () => show(ko, ja); $('list').append(b);
+    });
+  }
+  Travel.ALLERGY.forEach(a => {
+    const b = Site.el('button', '', a[1]); b.setAttribute('aria-pressed', 'false');
+    b.onclick = () => { const on = !picked.has(a); if (on) picked.add(a); else picked.delete(a); b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); $('alshow').disabled = !picked.size; };
+    $('al').append(b);
+  });
+  $('alshow').onclick = () => { const p = [...picked]; show(Travel.allergy(p.map(x => x[0])), p.map(x => x[1]).join('・') + 'のアレルギーがあります。この料理に入っていますか？'); };
+  $('dsp').onclick = () => Site.speak($('dk').textContent.replace(/\n/g, ' '));
+  if (!Site.canSpeak) $('dsp').disabled = true;
+  $('dcl').onclick = () => $('dlg').close();
+  list();
+</script>
+</body>
+</html>
