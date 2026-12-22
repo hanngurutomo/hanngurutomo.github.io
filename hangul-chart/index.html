@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ハングル一覧表（読み方・カタカナ・音声つき）｜母音・子音・パッチム【無料】</title>
+<meta name="description" content="ハングルの母音・子音・パッチムを一覧表で確認できます。マスをタップすると音声が流れ、カタカナの読み方も表示。基本の反切表（カナダラ表）は印刷して使えます。">
+<link rel="stylesheet" href="../assets/site.css">
+<style>
+  .wrap { overflow-x:auto; }
+  .ch { border-collapse:separate; border-spacing:4px; font-size:.8rem; width:auto; }
+  .ch th { border:0; font-family:var(--ko); font-size:1rem; text-align:center; color:var(--accent); padding:2px; }
+  .ch th small { display:block; font-family:var(--jp); color:var(--sub); font-weight:400; font-size:.65rem; white-space:nowrap; }
+  .ch td { border:0; padding:0; }
+  .ch button { border:1px solid var(--line); border-radius:10px; color:var(--ink); padding:4px 0; width:56px; line-height:1.3; }
+  .ch button b { font-family:var(--ko); font-size:1.3rem; display:block; } .ch button small { color:var(--sub); font-size:.7rem; }
+  .ch button:focus-visible, .ch button:hover { border-color:var(--accent); background:var(--soft); }
+  @media print { header, footer, .noprint { display:none !important; } body { background:#fff; } main { max-width:none; padding:0; } .card { border:0; padding:0; break-inside:avoid; } .wrap { overflow:visible; } .ch button { width:52px; } }
+</style>
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="canonical" href="https://hanngurutomo.github.io/hangul-chart/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="ハングルトモ"><meta property="og:title" content="ハングル一覧表（読み方・カタカナ・音声つき）｜母音・子音・パッチム【無料】">
+<meta property="og:description" content="ハングルの母音・子音・パッチムを一覧表で確認できます。マスをタップすると音声が流れ、カタカナの読み方も表示。基本の反切表（カナダラ表）は印刷して使えます。"><meta property="og:url" content="https://hanngurutomo.github.io/hangul-chart/"><meta property="og:image" content="https://hanngurutomo.github.io/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+<body>
+<header class="site-header"><div class="in">
+  <a class="logo" href="../"><span>한</span>ハングルトモ</a>
+  <nav class="nav" aria-label="ツール"><a href="../katakana/">カタカナ変換</a><a href="../hangul-chart/" class="on" aria-current="page">ハングル表</a><a href="../typing/">タイピング</a><a href="../numbers/">数字・時間</a><a href="../uchiwa/">うちわ文字</a><a href="../hangul-name/">名前変換</a><a href="../travel/">旅行会話</a><a href="../sizes/">サイズ換算</a><a href="../age/">年齢計算</a></nav>
+</div></header>
+<main>
+  <h1>ハングル一覧表</h1>
+  <p class="lead noprint">マスをタップすると音声が流れます。カタカナは音の目安です。</p>
+  <div class="card">
+    <h2>基本の表（子音 × 母音）</h2>
+    <div class="wrap"><table class="ch" id="t1"></table></div>
+    <div class="btns noprint"><button id="pr">この表を印刷する</button></div>
+  </div>
+  <div class="card noprint"><h2>濃音（つまる音）</h2><div class="wrap"><table class="ch" id="t2"></table></div>
+    <p class="hint">前に小さい「ッ」を入れる気持ちで、息を出さずに発音します。</p></div>
+  <div class="card noprint"><h2>合成母音（組み合わせた母音）</h2><div class="wrap"><table class="ch" id="t3"></table></div>
+    <p class="hint">「애」と「에」、「왜・웨・외」は、今の韓国語では多くの人がほとんど区別せずに発音します。</p></div>
+  <div class="card noprint">
+    <h2>パッチムの7つの音</h2>
+    <p>文字の下につく子音を「パッチム（받침）」といいます。種類は多いですが、単独で読むときの発音は次の7つにまとまります。</p>
+    <table>
+      <tr><th>音</th><th>主なつづり</th><th>発音のコツ</th><th>例</th></tr>
+      <tr><td class="ko">ㄱ</td><td class="ko">ㄱ ㅋ ㄲ</td><td>「ック」と言いかけて止める</td><td>책（チェク＝本）</td></tr>
+      <tr><td class="ko">ㄴ</td><td class="ko">ㄴ</td><td>舌先を上の歯ぐきにつける「ン」</td><td>산（サン＝山）</td></tr>
+      <tr><td class="ko">ㄷ</td><td class="ko">ㄷ ㅌ ㅅ ㅆ ㅈ ㅊ ㅎ</td><td>「ット」と言いかけて止める</td><td>꽃（コッ＝花）</td></tr>
+      <tr><td class="ko">ㄹ</td><td class="ko">ㄹ</td><td>舌先を上につけたまま「ル」。後ろに母音は入れない</td><td>물（ムル＝水）</td></tr>
+      <tr><td class="ko">ㅁ</td><td class="ko">ㅁ</td><td>口を閉じる「ム」</td><td>봄（ポム＝春）</td></tr>
+      <tr><td class="ko">ㅂ</td><td class="ko">ㅂ ㅍ</td><td>「ップ」と言いかけて口を閉じる</td><td>밥（パプ＝ごはん）</td></tr>
+      <tr><td class="ko">ㅇ</td><td class="ko">ㅇ</td><td>口を開けたまま鼻に抜く「ン」</td><td>강（カン＝川）</td></tr>
+    </table>
+  </div>
+  <div class="card noprint">
+    <h2>ハングルのしくみ</h2>
+    <p>ハングルは「子音＋母音（＋パッチム）」を1文字に組み立てます。たとえば「<span class="ko">ㅎ</span>（h）＋<span class="ko">ㅏ</span>（a）＋<span class="ko">ㄴ</span>（n）＝<span class="ko">한</span>（ハン）」。まず母音10個、次に子音14個を覚えると、多くの文字を読めるようになります。</p>
+    <p>読めるようになったら、<a href="../typing/">ハングルタイピング</a>で文字の形を、<a href="../katakana/">カタカナ変換</a>で単語の読み方を確認してみてください。</p>
+  </div>
+  <!--more--><section class="card"><h2>ほかの無料ツール</h2><div class="more"><a href="../katakana/">韓国語カタカナ変換</a><a href="../typing/">ハングルタイピング</a><a href="../numbers/">韓国語の数字・時間の読み方</a><a href="../uchiwa/">うちわ文字・カンペ作成</a><a href="../hangul-name/">ハングル名前変換</a><a href="../travel/">旅行の指差し会話カード</a><a href="../sizes/">韓国の服・靴・下着のサイズ換算</a><a href="../age/">韓国年齢計算</a></div></section><!--/more-->
+</main>
+<footer>ハングルトモ｜入力内容は送信・保存されません<br><a href="../about/">このサイトについて</a>・<a href="../privacy/">プライバシーポリシー</a></footer>
+<script src="../assets/site.js"></script>
+<script src="../katakana/ko2kana.js"></script>
+<script>
+  const CHO = 'ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ', JUNG = 'ㅏㅐㅑㅒㅓㅔㅕㅖㅗㅘㅙㅚㅛㅜㅝㅞㅟㅠㅡㅢㅣ';
+  const syl = (c, v) => String.fromCharCode(0xac00 + CHO.indexOf(c) * 588 + JUNG.indexOf(v) * 28);
+  const ROM = { ㄱ:'k/g', ㄴ:'n', ㄷ:'t/d', ㄹ:'r/l', ㅁ:'m', ㅂ:'p/b', ㅅ:'s', ㅇ:'無音', ㅈ:'ch/j', ㅊ:'ch 激音', ㅋ:'k 激音', ㅌ:'t 激音', ㅍ:'p 激音', ㅎ:'h', ㄲ:'kk', ㄸ:'tt', ㅃ:'pp', ㅆ:'ss', ㅉ:'jj' };
+  function table(id, cs, vs) {
+    const t = document.getElementById(id), hr = t.insertRow(); hr.append(Site.el('th'));
+    [...vs].forEach(v => hr.append(Site.el('th', '', v)));
+    [...cs].forEach(c => {
+      const r = t.insertRow(), h = Site.el('th', '', c); h.append(Site.el('small', '', ROM[c])); r.append(h);
+      [...vs].forEach(v => {
+        const s = syl(c, v), b = Site.el('button');
+        b.append(Site.el('b', '', s), Site.el('small', '', Ko2Kana.convert(s).kana));
+        b.onclick = () => Site.speak(s, .8); r.insertCell().append(b);
+      });
+    });
+  }
+  table('t1', 'ㄱㄴㄷㄹㅁㅂㅅㅇㅈㅊㅋㅌㅍㅎ', 'ㅏㅑㅓㅕㅗㅛㅜㅠㅡㅣ');
+  table('t2', 'ㄲㄸㅃㅆㅉ', 'ㅏㅑㅓㅕㅗㅛㅜㅠㅡㅣ');
+  table('t3', 'ㅇ', 'ㅐㅒㅔㅖㅘㅙㅚㅝㅞㅟㅢ');
+  document.getElementById('pr').onclick = () => print();
+</script>
+</body>
+</html>
