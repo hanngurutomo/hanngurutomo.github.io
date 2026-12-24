@@ -7,6 +7,11 @@
 <meta name="description" content="韓国語キーボード（2ボル式）の配列を、キー練習・単語練習・ミニゲームで覚えられる無料タイピングサイト。韓国語入力の設定は不要で、パソコンでもスマホでも遊べます。">
 <link rel="stylesheet" href="../assets/site.css">
 <style>
+  .cl { font-size:.85rem; font-weight:700; margin:4px 0 6px; }
+  .seg { display:flex; gap:4px; background:var(--bg); border:1px solid var(--line); border-radius:14px; padding:4px; margin-bottom:14px; }
+  .seg button { flex:1; min-width:0; border:0; background:none; color:var(--ink); border-radius:10px; padding:8px 4px; white-space:nowrap; } .seg button.on { background:var(--accent); color:#fff; font-weight:700; }
+  #stages button { border-color:var(--line); color:var(--ink); } #stages button.on { background:#ffdbe8; border-color:var(--accent); box-shadow:0 0 0 1px var(--accent) inset; color:var(--accent); font-weight:700; }
+  details summary { cursor:pointer; font-weight:700; font-size:1.05rem; padding:10px 0; }
   .target { text-align:center; min-height:8.5em; display:flex; flex-direction:column; justify-content:center; }
   .target .w { font-family:var(--ko); font-size:2.8rem; font-weight:800; line-height:1.3; }
   .w .d { color:var(--accent); } .w .c { text-decoration:underline; text-underline-offset:.2em; }
@@ -28,7 +33,7 @@
   .ov { position:absolute; inset:0; z-index:2; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:10px; background:rgba(15,10,40,.78); color:#fff; text-align:center; padding:16px; }
   .ov b { font-size:1.4rem; } .ov p { margin:0; font-size:.9rem; }
   [hidden] { display:none !important; }
-  @media (max-width:480px) { #sky { height:290px; } }
+  @media (max-width:480px) { #sky { height:290px; } .target { min-height:6em; } .seg { margin-bottom:10px; } #stages button { padding:6px 12px; } }
   @media (prefers-reduced-motion:reduce) { .miss { animation:none; } }
 </style>
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
@@ -45,11 +50,11 @@
 </div></header>
 <main>
   <h1>ハングルタイピング</h1>
-  <p class="lead">韓国語キーボードの配列を、遊びながら覚えられます。<b>韓国語入力に切り替えなくても</b>、そのままのキーボードで始められます。</p>
+  <p class="lead">韓国語キーボードの配列を覚える練習です。画面のキーでも、お使いのキーボードでも入力でき、<b>韓国語入力への切り替えは不要</b>です。</p>
   <div class="card">
-    <div class="chips" id="modes"><button data-m="key" class="on">キー練習</button><button data-m="word">単語練習</button><button data-m="game">灯籠ゲーム</button></div>
+    <div class="seg" id="modes" role="group" aria-label="モード"><button data-m="key" class="on">キー練習</button><button data-m="word">単語練習</button><button data-m="game">灯籠ゲーム</button></div>
     <div id="prac">
-      <div class="chips" id="stages"></div>
+      <div id="range"><p class="cl" id="lr">練習する範囲</p><div class="chips" id="stages" role="group" aria-labelledby="lr"></div></div>
       <div class="target"><div class="w" id="w" lang="ko"></div><div id="mean"></div><div class="js" id="js"></div></div>
       <div class="st"><span>入力 <b id="n">0</b></span><span>正確さ <b id="acc">–</b></span><span>1分あたり <b id="kpm">–</b></span></div>
     </div>
@@ -69,7 +74,7 @@
       <li>「ㅘ」は「ㅗ→ㅏ」、「ㅢ」は「ㅡ→ㅣ」のように、<b>2つの母音キーを続けて</b>打ちます。</li>
       <li>「읽」のように子音が2つ並ぶパッチムも「ㄹ→ㄱ」と順番に打ちます。</li>
     </ul>
-    <h2 style="margin-top:16px">自分のパソコンやスマホで韓国語を打つには</h2>
+    <details><summary>自分のパソコンやスマホで韓国語を打つには</summary>
     <ul>
       <li><b>Windows</b>：設定 → 時刻と言語 → 言語と地域 → 言語の追加で「韓国語」を追加します。切り替えは Windowsキー＋スペース です。</li>
       <li><b>Mac</b>：システム設定 → キーボード → 入力ソースで「韓国語」の「2-Set Korean」を追加します。</li>
@@ -77,6 +82,7 @@
       <li><b>Android</b>：使っているキーボードアプリの言語設定で「韓国語」を追加します。</li>
     </ul>
     <p class="hint">メニュー名は、OSのバージョンによって異なる場合があります。</p>
+    </details>
   </div>
   <!--more--><section class="card"><h2>ほかの無料ツール</h2><div class="more"><a href="../katakana/">韓国語カタカナ変換</a><a href="../hangul-chart/">ハングル一覧表</a><a href="../numbers/">韓国語の数字・時間の読み方</a><a href="../uchiwa/">うちわ文字・カンペ作成</a><a href="../hangul-name/">ハングル名前変換</a><a href="../travel/">旅行の指差し会話カード</a><a href="../sizes/">韓国の服・靴・下着のサイズ換算</a><a href="../age/">韓国年齢計算</a></div></section><!--/more-->
 </main>
@@ -229,7 +235,7 @@
     const m = e.target.dataset.m; if (!m) return; mode = m;
     [...$('modes').children].forEach(x => x.classList.toggle('on', x === e.target)); e.target.blur();
     clearSky(); $('ov').hidden = false;
-    $('prac').hidden = m === 'game'; $('game').hidden = m !== 'game'; $('stages').hidden = m !== 'key';
+    $('prac').hidden = m === 'game'; $('game').hidden = m !== 'game'; $('range').hidden = m !== 'key';
     if (m !== 'game') reset(); else hint();
   };
   $('guide').onchange = hint;
