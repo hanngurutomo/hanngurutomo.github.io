@@ -7,9 +7,11 @@
 <meta name="description" content="韓国旅行でそのまま画面を見せて使える、指差し会話カードです。食堂・カフェ・買い物・タクシー・ホテル・トラブルのフレーズを大きなハングルで表示。カタカナの読み方と音声、食物アレルギーカードつき。">
 <link rel="stylesheet" href="../assets/site.css">
 <style>
-  .cards { display:grid; grid-template-columns:repeat(auto-fill,minmax(220px,1fr)); gap:10px; }
-  .cards button { border:1px solid var(--line); border-radius:14px; color:var(--ink); text-align:left; padding:14px; line-height:1.5; }
-  .cards b { display:block; } .cards .k { font-family:var(--ko); display:block; color:var(--accent); font-weight:700; } .cards small { color:var(--sub); }
+  .cards { display:grid; grid-template-columns:repeat(auto-fill,minmax(270px,1fr)); gap:10px; }
+  .cards button { position:relative; border:1px solid var(--line); border-radius:14px; color:var(--ink); text-align:left; padding:14px 92px 14px 14px; line-height:1.5; }
+  .cards button::after { content:"大きく表示"; position:absolute; right:12px; top:50%; transform:translateY(-50%); font-size:.72rem; font-weight:700; color:var(--accent); background:var(--soft); border-radius:8px; padding:3px 7px; }
+  .jump { display:inline-flex; align-items:center; font-size:.82rem; font-weight:700; padding:6px 10px; border:1px solid var(--accent2); border-radius:999px; background:#fff; text-decoration:none; }  #allergy { scroll-margin-top:70px; }
+  .cards b { display:block; } .cards .k { font-family:var(--ko); display:block; color:var(--accent); font-weight:700; } .cards small { display:block; color:var(--ink); font-size:.88rem; }
   dialog { border:0; padding:0; width:100vw; height:100vh; height:100dvh; max-width:none; max-height:none; background:#fff; color:var(--ink); }
   .show { min-height:100%; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:14px; padding:24px 18px; text-align:center; }
   .show .k { font-family:var(--ko); font-weight:800; font-size:clamp(2.2rem,10vw,5.2rem); line-height:1.35; word-break:keep-all; white-space:pre-line; }
@@ -37,7 +39,7 @@
     <div class="chips" id="cats"></div>
     <div class="cards" id="list"></div>
   </div>
-  <div class="card">
+  <div class="card" id="allergy">
     <h2>食物アレルギーカード</h2>
     <p class="hint" style="margin-top:0">当てはまるものを選んでください（複数可）。</p>
     <div class="al" id="al"></div>
@@ -80,6 +82,7 @@
   function list() {
     $('cats').innerHTML = ''; $('list').innerHTML = '';
     Travel.C.forEach((c, i) => { const b = Site.el('button', i === cat ? 'on' : '', c.cat); b.onclick = () => { cat = i; list(); }; $('cats').append(b); });
+    const a = Site.el('a', 'jump', 'アレルギーカード'); a.href = '#allergy'; $('cats').append(a);
     Travel.C[cat].items.forEach(([ko, ja]) => {
       const b = Site.el('button'); b.append(Site.el('b', '', ja), Site.el('span', 'k', ko), Site.el('small', '', kana(ko)));
       b.onclick = () => show(ko, ja); $('list').append(b);
